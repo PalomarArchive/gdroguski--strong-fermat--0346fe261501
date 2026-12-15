@@ -4,7 +4,7 @@
 
 **Grzegorz Roguski** · [ORCID 0009-0005-8544-3373](https://orcid.org/0009-0005-8544-3373) · [Email](mailto:g.d.roguski@gmail.com)
 
-[Read the paper](paper/strong_fermat.pdf) · [LaTeX source](paper/strong_fermat.tex) · [Zenodo v1.0.0 (`10.5281/zenodo.25251518`)](https://doi.org/10.5281/zenodo.25251518) · [Single-file Lean proof](lean-standalone/StrongFermat.lean) · [Verification guide](lean-standalone/README.md)
+[Read the paper](paper/strong_fermat.pdf) · [LaTeX source](paper/strong_fermat.tex) · [Zenodo v1.0.1 (`10.5281/zenodo.25251711`)](https://doi.org/10.5281/zenodo.25251711) · [Single-file Lean proof](lean-standalone/StrongFermat.lean) · [Verification guide](lean-standalone/README.md)
 
 > **Preprint · December 15, 2026**
 > The paper proposes a classification for every prime $p>3$. It invokes a spectral height inequality for $p\ge 11$. The standalone Lean project verifies three implications and one unconditional finite exclusion. The full argument still includes written mathematics.
@@ -68,17 +68,17 @@ To typeset the paper, run `tectonic paper/strong_fermat.tex` from the repository
 
 ## Citation and provenance
 
-The citation below refers to the archived v1.0.0 release.
+The citation below refers to the archived v1.0.1 release.
 
 ```bibtex
 @misc{roguski2026strongfermat,
   author       = {Roguski, Grzegorz},
   title        = {The {S}trong {F}ermat equation via cyclic heights and two {J}acobians},
-  version      = {v1.0.0},
+  version      = {v1.0.1},
   year         = {2026},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25251518},
-  url          = {https://doi.org/10.5281/zenodo.25251518}
+  doi          = {10.5281/zenodo.25251711},
+  url          = {https://doi.org/10.5281/zenodo.25251711}
 }
 ```
 

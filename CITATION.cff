@@ -14,6 +14,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25251517"
     description: "Zenodo Concept DOI (resolves to the latest version)"
+  - type: doi
+    value: "10.5281/zenodo.25251711"
+    description: "Zenodo version DOI (v1.0.1)"
 keywords:
   - "Strong Fermat conjecture"
   - "Cyclotomic fields"
