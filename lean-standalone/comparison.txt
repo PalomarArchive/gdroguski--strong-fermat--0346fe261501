@@ -1,0 +1,19 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Exporting Challenge and Solution
+Target theorems with proofs: {'FermatNorm.classify_ge_eleven_of_height': 1, 'FermatNorm.classify_of_height_and_small_cases': 1, 'FermatNorm.power_difference_of_height': 1, 'FermatNorm.exclude_bounded_eleven_thirteen': 1}
+Exported axiom records: Classical.choice, Quot.sound, propext
+Quotient primitives are represented separately.
+Export records: 3207209
+Stream SHA256: 46da3d106f22bf77d73c18b7dcf09f7181072dae3b65c43a121dc02f6270ca90
+ 1311161 69849179 challenge.ndjson
+ 3207209 172689793 solution.ndjson
+ 4518370 242538972 total
+Running con-ron on the Solution target closure
+con-ron: accepted 29939 declarations (--verified)
+Comparing fresh local exports without the Linux sandbox
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

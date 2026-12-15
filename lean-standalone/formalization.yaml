@@ -1,0 +1,130 @@
+version: "v0.4"
+project:
+  name: "Strong Fermat from a height inequality, with a finite exclusion at eleven and thirteen"
+  description: >-
+    For prime p at least 11, an explicit inequality for primitive additive
+    triples implies the full classification of coprime signed integer pairs
+    satisfying the homogeneous norm equation Phi_p(u,-v) = p^e z^p.
+    The exponent e is any natural number. The conclusion forces z = 1
+    and gives eight pairs. For all primes greater than three the derivation
+    also assumes the ordered exclusions at five and seven. The same height
+    hypothesis gives a bound for the product of primes of multiplicity one
+    through five in a difference of coprime n-th powers for every n at least
+    11. Independently of these inputs, kernel-checked congruence certificates
+    exclude ordered solutions for p = 11 or 13 with 0 < |y| < |x| < 4096
+    and e at most one.
+  authors: ["Grzegorz Roguski"]
+  license: Apache-2.0
+  responsible_maintainers: ["Grzegorz Roguski"]
+
+classification:
+  arxiv: [math.NT, math.AG]
+  msc2020: ["11D41", "11G30", "11Y40"]
+
+sources:
+  - title: "The Strong Fermat equation via cyclic heights and two Jacobians"
+    authors: ["Grzegorz Roguski"]
+    type: paper
+    location: "Companion manuscript in paper/strong_fermat.tex, Theorem 1.1 and Sections 3 and 8"
+    relationship: formalizes
+    license: Apache-2.0
+    author_endorsement: participated
+    note: "The comparison covers the arithmetic implications and the unconditional bounded case in Section 8."
+  - title: "Vandiver papers on cyclotomy revisited and Fermat's Last Theorem"
+    authors: ["Georges Gras", "Roland Quême"]
+    type: article
+    id: "https://doi.org/10.5802/pmb.a-146"
+    location: "Conjecture 2.4"
+    relationship: background
+    note: "The paper takes ideal norms to obtain the polynomial equation used here."
+  - title: "Absolute spectral height inequalities on the projective line"
+    authors: ["OpenAI"]
+    type: preprint
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf"
+    location: "Corollary 3.5"
+    relationship: background
+    note: "Cited input for the written argument. The selected Lean project assumes the explicit numerical consequence in Section 8."
+  - title: "Beal's conjecture and primes of order three"
+    authors: ["OpenAI"]
+    type: preprint
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf"
+    location: "Sections 3 and 4"
+    relationship: background
+    note: "Background for the cyclic height argument."
+
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean"
+    relationship: adapts
+    note: >-
+      The separate lean-openai directory adapts the cyclic estimate to endpoint
+      three and derives the numerical input assuming the upstream spectral
+      proposition. The selected project imports only Mathlib and local proofs.
+
+status:
+  scope: >-
+    Three implications and one unconditional finite exclusion. The numerical
+    height estimate is an explicit hypothesis. At p = 5 and 7 the all-prime
+    theorem also assumes the exclusions for ordered pairs. The ideal norm
+    identity, the proof of the spectral premise, the descent and the local
+    integration on Jacobians are outside the compared statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex", "Google Gemini"]
+      framework: "Codex and T3 Code"
+      tool_setup: "AI-assisted research, Lean 4 proof engineering, certificate generation and adversarial checks."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Local Apple Silicon macOS and cloud model APIs"
+      prompting_notes: "Derive and check the arithmetic reduction, expose every external hypothesis, and reproduce the finite certificates independently."
+  spend_usd: "not tracked"
+  notes: "Human-directed research with substantial AI assistance in discovery, writing, formalization and review."
+
+fidelity:
+  divergences: >-
+    The standalone proofs start with the polynomial equation. They assume the
+    additive-triple inequality at log T at least 27, with expense 2.861. This
+    gives loss 3.4332 in the logarithmic power bound, compared with 1.14 in
+    the written proof. The larger residual range is checked in Lean. The
+    all-prime theorem takes both small-prime exclusions as explicit inputs.
+    Only the finite exclusion is independent of every height and geometry input.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex", "Google Gemini"]
+  notes: >-
+    Separate AI reviewers examined the draft, its explicit assumptions and
+    the correspondence with the core Lean results, and reproduced the finite
+    arithmetic and local examples. The four comparison statements were then
+    checked locally against Solution. No human peer review is claimed.
+
+alignment:
+  namespace: FermatNorm
+  statements:
+    - source: "Theorem 1.1 for primes at least 11, using the estimate of Section 8"
+      lean: FermatNorm.classify_ge_eleven_of_height
+      module: Solution
+      status: proved
+      note: "Conditional on the stated height inequality. Includes the axes, the diagonal and both signs."
+    - source: "Theorem 1.1 for every prime greater than three"
+      lean: FermatNorm.classify_of_height_and_small_cases
+      module: Solution
+      status: proved
+      note: "Conditional on that inequality and the ordered exclusions at five and seven."
+    - source: "Corollary 3.1 with the loss in Section 8"
+      lean: FermatNorm.power_difference_of_height
+      module: Solution
+      status: proved
+      note: "Conditional on the height input, with exponent 98n/625 and logarithmic loss 3.4332."
+    - source: "Section 8, bounded cases at eleven and thirteen"
+      lean: FermatNorm.exclude_bounded_eleven_thirteen
+      module: Solution
+      status: proved
+      note: "Unconditional under the stated arithmetic restrictions. The proof checks the certificate in Lean."
+
+acknowledgements: "Lean, Mathlib and the OpenAI spectral and cyclic height work cited in the companion manuscript."

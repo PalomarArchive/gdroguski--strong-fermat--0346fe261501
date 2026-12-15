@@ -1,0 +1,33 @@
+# Lean 4 / Lake build artifacts
+.lake/
+build/
+*.olean
+*.olean.private
+*.olean.server
+*.ir
+*.ir.sig
+*.ndjson
+*.ilean
+*.c
+*.trace
+*.log
+
+# LaTeX intermediate files (keep .tex and .pdf)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+
+# Python / OS / Editor
+__pycache__/
+*.py[cod]
+.DS_Store
+.vscode/
+.idea/

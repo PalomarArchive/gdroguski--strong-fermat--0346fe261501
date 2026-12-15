@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FermatNorm.classify_ge_eleven_of_height",
+    "FermatNorm.classify_of_height_and_small_cases",
+    "FermatNorm.power_difference_of_height",
+    "FermatNorm.exclude_bounded_eleven_thirteen"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

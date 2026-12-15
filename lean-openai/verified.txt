@@ -1,0 +1,77 @@
+OpenAI math d8a83e95f2784780115951f4e26343f0de305676 modules 41
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Upstream SHA-256 checks passed
+Checking OAI/NumberTheory/Beal/Cyclic/Cover.lean
+Checking OAI/NumberTheory/Beal/Jets.lean
+Checking OAI/NumberTheory/Beal/Cyclic/Local.lean
+Checking OAI/NumberTheory/Beal/Cyclic/Score.lean
+Checking OAI/NumberTheory/Beal/Cyclic/Global.lean
+Checking OAI/NumberTheory/Beal/Cyclic/PrimeSum.lean
+Checking OAI/NumberTheory/Beal/Jets/Valuation.lean
+Checking OAI/NumberTheory/Beal/Jets/Algebra.lean
+Checking OAI/NumberTheory/Beal/Jets/Cast.lean
+Checking OAI/NumberTheory/Beal/Jets/Peel.lean
+Checking OAI/NumberTheory/Beal/Cyclic/Shape.lean
+Checking OAI/NumberTheory/Beal/Numerics/Raw.lean
+Checking OAI/NumberTheory/Beal/Numerics/Interval.lean
+Checking OAI/NumberTheory/Beal/Numerics/Exp.lean
+Checking OAI/NumberTheory/Beal/Numerics.lean
+Checking OAI/NumberTheory/Beal/PrimitiveSum.lean
+Checking OAI/NumberTheory/Beal/Band.lean
+Checking OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
+Checking OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
+Checking OAI/NumberTheory/Transcendence/Arith/Place/Padic.lean
+Checking OAI/NumberTheory/Transcendence/Arith/Place/FixedEmbedding.lean
+Checking OAI/NumberTheory/Beal/Spectral.lean
+Checking OAI/NumberTheory/Transcendence/Arith/Adelic/Defs.lean
+Checking OAI/NumberTheory/Beal/Spectral/Basic.lean
+Checking OAI/NumberTheory/Transcendence/Arith/Place/Product.lean
+Checking OAI/NumberTheory/Beal/Weighted.lean
+Checking OAI/NumberTheory/Beal/Cyclic/LocalBridge.lean
+Checking OAI/NumberTheory/Beal/Cyclic/BridgeMetric.lean
+Checking OAI/NumberTheory/Beal/Cyclic/BridgeInterpolate.lean
+Checking OAI/NumberTheory/Beal/Cyclic/BridgeFrame.lean
+Checking OAI/NumberTheory/Beal/Cyclic/BridgeStability.lean
+Checking OAI/NumberTheory/Beal/Cyclic/BridgeBounds.lean
+Checking OAI/NumberTheory/Beal/Cyclic/BridgeCyclicFrame.lean
+Checking OAI/NumberTheory/Beal/Cyclic/Bridge.lean
+Checking OAI/NumberTheory/Beal/Cyclic/LocalRoot.lean
+Checking OAI/NumberTheory/Beal/Cyclic/LocalNearest.lean
+Checking OAI/NumberTheory/Beal/Cyclic/Gain.lean
+Checking OAI/NumberTheory/Beal/Cyclic/LocalWitness.lean
+Checking OAI/NumberTheory/Beal/Cyclic/Directions.lean
+Checking OAI/NumberTheory/Beal/Cyclic/LocalInactive.lean
+Checking OAI/NumberTheory/Beal/Cyclic/LocalEstimate.lean
+Checking StrongFermat.lean
+'StrongFermat.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.power_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.finite_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.ge_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.norm_ge_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.ramification_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.norm_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.SmallResidues.rank_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.SmallResidues.rank_approx_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.SmallResidues.rank_approx_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.small_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.norm_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntervalLocal.lean
+Checking IntervalGlobal.lean
+Checking FermatBridge.lean
+'StrongFermatBridge.tax_bound_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermatBridge.heightFromSpectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VerifiedSpectral.lean
+'StrongFermatBridge.norm_ge_eleven_of_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermatBridge.norm_form_of_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermatBridge.power_difference_of_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Target theorems with proofs: {'StrongFermatBridge.norm_ge_eleven_of_spectral': 1, 'StrongFermatBridge.norm_form_of_spectral': 1, 'StrongFermatBridge.power_difference_of_spectral': 1}
+Exported axiom records: Classical.choice, Quot.sound, propext
+Quotient primitives are represented separately.
+Export records: 9589550
+Stream SHA256: 60a32124ebdb4d4b6d2b3d978cbd34074a501ba985d26168a796420acf53609d
+con-ron: accepted 66831 declarations (--verified)
+PASS. Each endpoint assumes Spectral.SpectralInequality.
+The all-prime norm endpoint also assumes SmallCase 5 and SmallCase 7.

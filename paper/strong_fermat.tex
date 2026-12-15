@@ -1,0 +1,1055 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[margin=29mm,top=27mm,bottom=28mm,headsep=11mm]{geometry}
+\usepackage{amssymb,amsmath,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,60,88}
+\definecolor{link}{RGB}{14,91,117}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={The Strong Fermat equation via cyclic heights and two Jacobians},
+  pdfauthor={Grzegorz Roguski},
+  pdfsubject={Research draft for independent review}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vp}{\varpi}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\vv}{\operatorname{ord}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\ram}{\textsc{ram}}
+\newcommand{\unit}{\textsc{unit}}
+\newcommand{\zero}{\textsc{zero}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\jac}{\operatorname{Jac}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Ainf}{A_{\mathrm{inf}}}
+\newcommand{\lo}{\operatorname{Log}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{arXiv:\,#2}}
+\newcommand{\preprint}[2]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/#1/paper.pdf}{#2}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[The Strong Fermat equation]{The Strong Fermat equation via cyclic heights\\ and two Jacobians}
+\author{Grzegorz Roguski}
+\date{15 December 2026 \quad$\cdot$\quad Draft for independent review}
+\begin{document}
+\begin{abstract}
+We propose a proof of the Strong Fermat conjecture of Gras and Qu\^eme
+for every prime $p>3$, taking the spectral interval inequality of
+OpenAI as a cited theorem. Bartolom\'e and Mih\u{a}ilescu previously
+announced a proof (\arx{2108.08572v4}{2108.08572v4}). Our argument
+is independent of their splitting assertion.
+A sixth-root construction bounds the cost of
+primes of small multiplicity in one member of a primitive additive triple.
+This excludes $p\ge13$ and reduces $p=11$ to five congruence checks
+modulo $23^4$. At five and seven, a separate cyclotomic descent and a
+local calculation on a Jacobian give incompatible rank bounds.
+The height argument also gives a uniform estimate for differences
+of powers of arbitrary integer exponent at least eleven.
+\end{abstract}
+\maketitle
+\markboth{GRZEGORZ ROGUSKI \enspace$\cdot$\enspace RESEARCH DRAFT}{THE STRONG FERMAT EQUATION}
+
+\section{The equation and the two arguments}\label{sec:intro}
+
+Let $p>3$ be prime, let $\zeta_p$ be a primitive $p$th root of unity
+and put $\frp=(1-\zeta_p)$ in $\Z[\zeta_p]$. Gras and Qu\^eme
+\cite[Conjecture~2.4]{GQ} ask whether
+\[
+  (u+v\zeta_p)=\frp^\eps\mathfrak a^p
+\]
+for coprime integers $u,v$, a nonnegative integer $\eps$ and an integral
+ideal $\mathfrak a$ forces $u+v\zeta_p$ to be one of
+$\pm1,\pm\zeta_p,\pm(1+\zeta_p),\pm(1-\zeta_p)$.
+We work with the homogeneous polynomial
+\[
+ \Phi_p(x,y)=\sum_{i=0}^{p-1}x^iy^{p-1-i}.
+\]
+It is defined also at $x=y$. The conjugate product gives
+$N_{\Q(\zeta_p)/\Q}(u+v\zeta_p)=\Phi_p(u,-v)$.
+For $(u,v)\ne(0,0)$ the norm is positive because the factors
+are nonzero and occur in complex-conjugate pairs. Taking ideal norms
+therefore gives the equation below with $z=N(\mathfrak a)$,
+without any principality assumption on $\mathfrak a$.
+
+\begin{theorem}\label{thm:main}
+Assume the spectral inequality in \cite[Corollary~3.5]{S}, in the
+specialization stated in Section~\ref{sec:spectral}. Let $p>3$ be prime.
+If $u,v,z\in\Z$, $\gcd(u,v)=1$, $\eps\in\Z_{\ge0}$ and
+\begin{equation}\label{eq:norm}
+ \Phi_p(u,-v)=p^\eps z^p,
+\end{equation}
+then $z=1$ and the complete list of pairs is
+\[
+\begin{array}{c|l}
+ \eps &(u,v)\\ \hline
+ 0&(\pm1,0),\ (0,\pm1),\ (1,1),\ (-1,-1)\\
+ 1&(1,-1),\ (-1,1).
+\end{array}
+\]
+The cases $p=5,7$ are independent of the spectral assumption.
+\end{theorem}
+
+Set $x=u$, $y=-v$. On the axes the nonzero coordinate is a unit.
+Otherwise, if $p\mid\Phi_p(x,y)$ then $p\mid x-y$ by Fermat's congruence.
+In this case both coordinates are units modulo $p$ and the binomial
+expansion of $(y+(x-y))^p-y^p$ after division by $x-y$ has first
+term $py^{p-1}$, with all remaining terms divisible by $p^2$.
+The same conclusion holds on the diagonal by evaluation.
+Thus $\eps\le1$. If $x=\pm y$, both absolute values are one and
+the polynomial takes the respective values $p$ and $1$. These cases
+give the displayed list, with $z=1$ by oddness of $p$.
+Interchanging $x,y$ if necessary, it remains to exclude
+\begin{equation}\label{eq:ordered}
+ \begin{gathered}
+  x^p-y^p=(x-y)p^\eps z^p,\qquad
+  0<|y|<|x|,\qquad \gcd(x,y)=1,\qquad\eps\in\{0,1\}.
+ \end{gathered}
+\end{equation}
+
+The argument at large primes compares $|x-y|$ with $|x|^p$ and
+requires no information about irregular primes. At five and seven
+we construct several points on one curve over the cyclotomic field.
+Their logarithms contradict an upper bound obtained by descent.
+The fifth case has earlier proofs \cite{HK,Ter}. Section~\ref{sec:scope}
+specifies which implications have been verified in Lean.
+
+\begin{remark}
+Bartolom\'e and Mih\u{a}ilescu \cite[Lemma~5]{BM} give a prior
+argument. We were unable to justify its passage from two
+divisibilities to divisibility by the product. In their notation,
+$n_c+n_{p-c}=2k$, so a nonconstant auxiliary element has some
+$n_c>k$. If $\mathfrak P$ occurs to order $a>0$ in that
+conjugate of the characteristic ideal, then the
+pairwise coprime factorization and $\beta(t)-z^k=D\chi$, with
+$(D,z)=1$, give $v_{\mathfrak P}(\chi)=ka<n_ca=v_{\mathfrak P}(\beta(t))$.
+Our proof uses neither their splitting assertion nor Jacobi sums.
+\end{remark}
+
+\section{An inequality for an additive triple}\label{sec:triple}
+
+Call a positive integer $m$ \emph{$k$-full} if every prime dividing it
+occurs to order at least $k$, allowing $m=1$. Write $v_\ell$ for the
+valuation with $v_\ell(\ell)=1$. All logarithms are natural.
+
+\begin{theorem}\label{thm:height}
+Assume the spectral input of Theorem~\ref{thm:main}. Let $T,U,V$
+be pairwise coprime positive integers, one the sum of the others.
+Suppose $T$ is $11$-full, $U$ is $6$-full, and $M$ is any positive
+integer divisible by each prime $\ell$ with $1\le v_\ell(V)\le5$.
+Then
+\begin{equation}\label{eq:height}
+ \frac{58}{125}\log T-\frac56\log M
+   \le \log(U^{1/3}+V^{1/3})+0.95 .
+\end{equation}
+\end{theorem}
+
+The coefficient $58/125=0.464$ comes from averaging two types
+of rational flags. The cost $5/6$ is the largest possible loss
+$1-m/6$ for a positive integer $m<6$. The absence of restrictions
+on the other factors of $M$ is essential. The coordinates and local
+calculus are adapted from \cite[\S\S3--4]{B}. We apply the
+single-point inequality of \cite{S} directly.
+
+\subsection{Spectral input}\label{sec:spectral}
+Take a finite Galois field $E/\Q$ containing all the coordinates below.
+At a place $v\mid\ell$ write $v(\ell)=1$ and
+$n_v=[E_v:\Q_\ell]/[E:\Q]$, so that $\sum_{v\mid\ell}n_v=1$.
+Fix $L\in\SL_2(\R)$ and put
+\[
+ h([r])=\frac1{[E:\Q]}\sum_{\sigma:E\hookrightarrow\C}
+          \log\|\sigma(r)L\|_2
+    -\sum_\ell\sum_{v\mid\ell} n_v\log\ell\,\min_i v(r_i).
+\]
+For $P\in\PP^1(E)\setminus\PP^1(\Q)$ choose at each finite place
+rows $\alpha_v,\beta_v$ of a matrix in $\GL_2(\Z)$ with
+$P=[\alpha_v+s_v\beta_v]$. Suppose
+\[
+ v(s_v)\ge c_v\ge0,\qquad v(\partial s_v)\ge d_v,\qquad d_v\le c_v,
+\]
+with $c_v,d_v$ vanishing outside a finite set. Here $\partial$ is the
+first coefficient of \cite[\S2.3]{S}.
+Choose $S_v\ge\max\{h([\alpha_v]),-\log3\}$. If $d_v\le0$ one may
+instead take $S_v=0$. Define
+\[
+ b(c,d,S)=\frac32\max_{w\ge0}
+   \left(\int_1^3\min\{w,d/u,2c/u-w\}\frac{du}{u}-Sw\right).
+\]
+The positive sign in \cite[Corollary~3.5]{S} gives
+\begin{equation}\label{eq:spectral}
+ \sum_\ell\sum_{v\mid\ell} n_v\log\ell\,b(c_v,d_v,S_v)
+   \le 2h(P)+K_+(3),\qquad K_+(3)<-0.85 .
+\end{equation}
+Indeed, in that reference $\nu_v=v\log\ell$. Rescaling $c,d,w$
+by $\log\ell$ yields the displayed factor. The multiplier is
+$1/(1-1/3)$. The table following the corollary gives
+$K_+(3)<-0.8521$. Its defining expression at this parameter is
+$3\log3-\frac52\log2-\gamma-\log(2\pi)$, with $\gamma$ Euler's constant.
+When $d\le0$ the term $d/u$ bounds the minimum above and $w=0$
+attains that bound. The alternative choice $S=0$ is therefore
+available even at a flag of positive height.
+
+\subsection{Local rules}\label{sec:jets}
+We record the needed cases of \cite[Lemma~4.1]{B}. All arguments of
+$\partial$ below are algebraic and integral at the place in question.
+Only for $a\ne0$ do we write $\partial\log a=(\partial a)/a$.
+For compatible brackets this is additive on products. Changing the
+root system changes $\partial\log a$ by an integral element, so a
+bound $v(\partial a)\ge d$ with $d\le v(a)$ is independent of it.
+
+For integral inputs, polynomial operations over $\Z_\ell$ and division
+by units obey differentiation modulo integral error. To see the
+integrality, let $Q(a_1,\ldots,a_m)=0$ be a polynomial relation.
+In the notation of \cite[\S2.3]{S}, the value of $Q$ on the algebraic
+lifts is zero. Its value on the brackets lies in the kernel
+$\xi\Ainf$ of the evaluation map on the \emph{integral} ring,
+since the inputs are integral. Expand to first order modulo $\xi^2$,
+divide by $\xi$ and evaluate. This gives
+$\sum_i Q_i(a)\partial a_i\in\OO_{\C_\ell}$, with $Q_i$ the partial
+derivatives. Applying this to a polynomial output or clearing a unit
+denominator proves the assertion even if some first coefficients
+have negative valuation. The product rule follows by multiplying
+compatible brackets in the same first-order ring.
+
+For a nonzero integer $a$ of the local field $\Q_\ell$ or
+$\Q_\ell(\zeta_3)$, with ramification index $e$, these rules give
+\begin{equation}\label{eq:tame}
+ v(\partial\log a)\ge-1,\qquad
+ v(\partial a)\ge\max\{-1+1/e,\ v(a)-1\}.
+\end{equation}
+Indeed, unramified integers have integral first coefficients, using
+a generator with separable reduction. Only $3$ can ramify here.
+At $3$, the uniformizer $1-\zeta_3$ satisfies $X^2-3X+3=0$
+with derivative of valuation $1/2$. Its first coefficient therefore
+has valuation at least $-1/2$. Every integer in this quadratic
+extension is a $\Z_3$-linear combination of $1$ and $1-\zeta_3$.
+Factoring $a$ as a nonnegative uniformizer power times a unit gives
+the logarithmic bound. We use \eqref{eq:tame} only in the indicated
+subfields, even when the ambient field is wildly ramified.
+
+
+\subsection{The six marks and their heights}
+Choose signed integers $X,Y$ of absolute values $U,V$ with $X-Y=T$.
+The choices $(U,-V),(U,V),(-U,-V)$ correspond, respectively, to
+$T=U+V$, $U=T+V$, $V=T+U$. We have $U\ne V$, since equality
+would give $U=V=1$ and $T=2$, contradicting $11$-fullness.
+
+Fix a primitive cube root of unity $\xi_3$, write
+$\rho_3=\xi_3-\xi_3^2$, and use the six points
+\[
+  P(z)=[r(z)],\qquad r(z)=(1-z,\xi_3-\xi_3^2z),\qquad z^6=X/Y .
+\]
+This coordinate change is invertible. At every complex embedding,
+conjugation takes $P(z)$ to $P(1/\bar z)$, as one sees by scaling
+the latter row by $-\bar z$. A rational point would force $|z|=1$,
+whereas $|z|=(U/V)^{1/6}\ne1$. Thus \eqref{eq:spectral} applies
+to each point separately.
+
+Use the determinant-one Gram matrix
+\[
+ LL^\top=\frac2{\sqrt3}
+     \begin{pmatrix}1&1/2\\1/2&1\end{pmatrix}.
+\]
+The two coefficient rows $(1,\xi_3)$ and $(-1,-\xi_3^2)$
+are Hermitian orthogonal with squared lengths $\sqrt3$. The
+archimedean squared norm is therefore $\sqrt3(1+(U/V)^{1/3})$.
+At finite places both entries have valuation at least
+$\min(0,v(z))=-v(V)/6$. With $H=\log(U^{1/3}+V^{1/3})$ we obtain
+\begin{equation}\label{eq:arch}
+ 2h(P(z))\le H+\tfrac12\log3 .
+\end{equation}
+The flags $P(\omega)$ for $\omega\in\mu_6$ are rational. Indeed,
+they lie in $\Q(\xi_3)$ and are fixed by conjugation. Direct substitution
+gives the following primitive rows, in the order shown.
+\[
+\begin{array}{c|c|c}
+ \omega &\mathrm{rows}& h([\alpha])\\ \hline
+ 1,\xi_3,\xi_3^2 &(0,1),(1,-1),(1,0)& S_0=\tfrac14\log(4/3)\\
+ -1,-\xi_3,-\xi_3^2 &(2,-1),(1,1),(1,-2)& S_1=\tfrac14\log12
+\end{array}
+\]
+
+\subsection{Primes dividing the full term}\label{sec:active}
+Let $\ell\mid T$ and $t=v_\ell(T)\ge11$. Both $X,Y$ are units.
+Hensel's lemma at $1$ for $A^6-X/Y$ applies since $t>2v_\ell(6)$.
+It gives $A\in\Q_\ell$ with $v(A-1)=t-v_\ell(6)$. Indeed the
+depth is greater than $v_\ell(6)$, so the linear term in $A^6-1$
+has uniquely lowest order. Each root is $z=\omega A$ in
+$\Q_\ell(\mu_6)=\Q_\ell(\xi_3)$.
+
+For any local unit $u$ put
+$e(u)=\min_i v(r(u)_i)=\min\{v(1-u),v(\rho_3)\}$. The equality
+follows by writing the second coordinate as $\xi_3^2(1-u)+\rho_3$.
+The determinant of $r(z),r(\omega)$ is $\rho_3(\omega-z)$.
+After normalizing both rows to be primitive locally, the valuation
+of the determinant is
+\[
+ C=v(z-\omega)+v(\rho_3)-e(z)-e(\omega).
+\]
+Since $v(\rho_3)=0$ off $3$ and $v_3(\rho_3)=1/2$, we have
+$C\ge t$ for $\ell>3$, $C\ge t-1$ at $2$, and $C\ge t-3/2$
+at $3$. Complete the primitive flag row to a unimodular basis over
+$\Z$. In this basis the primitive representative of $P(z)$ has
+unit first coordinate because $C>0$. Its slope $s$ satisfies
+$v(s)=C$ and $v(\partial s)\ge C-1$ by \eqref{eq:tame}.
+
+Set $c=t$ away from $2,3$ and $c=t-2$ otherwise. Set $d=10c/11$.
+At $\ell>3$ we have $10t/11\le t-1$. At $2,3$ we have
+$10(t-2)/11\le t-5/2$ for $t\ge11$. Thus $c,d$ are admissible.
+For $S=S_i$ given by the flag, take
+\[
+ D=2c-d,\qquad w=\sqrt{dD/3}\exp(-S/2).
+\]
+Since $D/d=6/5$ and $0<S\le S_1<\log(5/2)$,
+$1<d/w<D/w<3$. The minimum in the integral is successively
+$w,d/u,2c/u-w$. Before multiplication by $3/2$ the objective equals
+\[
+ w\log\frac{dD}{3w^2}-Sw+2w-\frac{2c}3
+       =2w-\frac{2c}3 .
+\]
+Hence $b\ge(\sqrt3\sqrt{120/121}\exp(-S_i/2)-1)c$.
+At each place three roots give each flag height. For the arithmetic
+mean $\av b$ over the six roots this yields
+\[
+ \av b\ \ge\
+ \left(\sqrt3\sqrt{120/121}\,
+ \frac{(3/4)^{1/8}+12^{-1/8}}2-1\right)c>0.464c .
+\]
+The four radicals are bounded below by
+$1.73205$, $0.99585$, $0.96467$ and $0.73299$ respectively,
+as one checks by taking squares or eighth powers. Substitution gives
+$0.464114605093775$ for the coefficient. Since $2(0.464)<1$,
+\begin{equation}\label{eq:gain}
+ \av b\ge0.464\,v_\ell(T)-\mathbf1_{\ell\in\{2,3\}} .
+\end{equation}
+
+\subsection{The exceptional primes}\label{sec:inactive}
+Suppose $\ell\nmid T$. Put $m=v(X/Y)$ and choose $W$ equal to $z$
+or $z^{-1}$ so $v(W)=|m|/6$. If $m=0$ then $X/Y$ does not reduce
+to $1$, so $W$ cannot reduce to $1$ either. If $|m|>0$, $W$ lies
+in the maximal ideal. In both cases $1-W$ is a unit. In the
+standard coordinate basis the slope of the mark is
+\[
+ s=\frac{\xi_3-\xi_3^2 W}{1-W}
+ \quad\mathrm{or}\quad
+ s=\frac{\xi_3^2-\xi_3 W}{1-W},
+\]
+the latter in the inverted case. Set $\tau_\ell=(5/6)v_\ell(M)$.
+
+The rational number $W^6=(X/Y)^{\pm1}$ is $\ell$-integral. Use compatible
+brackets to write $\partial\log(W^6)=6\partial\log W$. Applying
+\eqref{eq:tame} to $W^6$, with the stronger integral estimate on
+rational units, gives
+\[
+ v(\partial W)\ge
+ \begin{cases}
+ -v_\ell(6),&m=0,\\
+ |m|/6-1-v_\ell(6),&m\ne0 .
+ \end{cases}
+\]
+This step works even in a wild extension generated by $W$.
+When $m=0$ or $|m|\ge6$ the bound is at least $-v_\ell(6)$.
+When $0<|m|<6$, coprimality and the $6$-fullness of $U$ imply
+$v_\ell(V)=|m|$, so $\ell\mid M$. Here $|m|/6-1\ge-5/6$.
+Thus $v(\partial W)\ge-\tau_\ell-v_\ell(6)$ in every case.
+The coefficients of $\xi_3,\xi_3^2$ have valuation at least $0$
+away from $3$ and at least $-1/2$ at $3$. The unit-denominator rule
+therefore gives $v(\partial s)\ge-\tau_\ell-v_\ell(6)$.
+
+Take $c=0$, $d=-\tau_\ell-v_\ell(6)$ and $S=0$. At weight zero
+$b\ge d$. Combining with \eqref{eq:gain} yields at every place
+\[
+ \av b\ge0.464\,v_\ell(T)-\tau_\ell-\mathbf1_{\ell\in\{2,3\}} .
+\]
+Apply \eqref{eq:spectral} to each mark and average over the six.
+The choices have finite support, and $\sum_{v\mid\ell}n_v=1$.
+By \eqref{eq:arch},
+\begin{equation}\label{eq:coarse}
+ 0.464\log T-\tfrac56\log M
+   \le H+\tfrac12\log3+\log6-0.85 < H+1.50 .
+\end{equation}
+
+\subsection{Saving half a logarithm at three}\label{sec:three}
+If $3\mid T$ then $v(z-\omega)\ge10$ at the places above $3$.
+The three flags of height $S_0$ have $v(1-\omega)\ge1/2$, so
+$e(z)=1/2$. For the three of height $S_1$ we have $e(z)=0$.
+All six roots are units there. Thus the finite part of the mean
+of $2h(P(z))$ improves on \eqref{eq:arch} by exactly
+$2(1/4)\log3$. This retains the common content of a representative
+in the height after computing the contact with \emph{primitive} rows.
+
+If $3\nmid T$, write the slopes as $\xi_3^2+\rho_3/(1-W)$ and
+$\xi_3-\rho_3/(1-W)$. Modulo integral error the terms containing
+$\partial\xi_3$, $\partial(\xi_3^2)$ or $\partial\rho_3$ have
+valuation at least $-1/2$. The remaining term has the form
+$\pm\rho_3\partial W/(1-W)^2$ of valuation at least
+$1/2-\tau_3-1$. We can therefore use $d=-\tau_3-1/2$ at $3$,
+improving the left side of the comparison by $\tfrac12\log3$.
+
+Either case recovers $\tfrac12\log3$ from \eqref{eq:coarse}.
+Since $\log6-0.85<0.95$, this proves Theorem~\ref{thm:height}.
+\qed
+
+\section{Power differences and the large primes}\label{sec:large}
+\begin{cor}\label{cor:power}
+Under the spectral input, for coprime integers $x,y$ with
+$0<|y|<|x|$ and every integer $n\ge11$,
+\begin{equation}\label{eq:power}
+ R_n:=\prod_{\substack{q\ {\rm prime}\\1\le v_q(x^n-y^n)\le5}}q
+ \ \ge\ 2^{-8/5}\exp(-57/50)\, |x|^{98n/625}.
+\end{equation}
+\end{cor}
+\begin{proof}
+Put $a=|x|$, $b=|y|$, $T=a^n$, $U=b^n$ and $V=|x^n-y^n|$.
+The three integers form a pairwise coprime additive triple in some
+order, also for even $n$. Apply \eqref{eq:height} with $M=R_n$.
+As $\max(U,V)\le2T$, the right side is at most
+$\frac43\log2+\frac13\log T+0.95$.
+Now $(6/5)(58/125-1/3)=98/625$.
+\end{proof}
+
+\begin{prop}\label{prop:large}
+Under the same input, \eqref{eq:ordered} is impossible for $p\ge11$.
+\end{prop}
+\begin{proof}
+Put $a=|x|$, $b=|y|$. First $|z|>1$ because
+\[
+ |x^p-y^p|\ge a^p-b^p\ge a^{p-1}>2ap\ge |x-y|p,
+\]
+using $2^{p-2}>2p$. Also $|z|\le a$. For $|x-y|\ge2$ use
+$|x^p-y^p|\le2a^p$, and when $|x-y|=1$ the bases have the same sign.
+
+For any prime $q\mid z$, neither base is divisible by $q$. If $q\mid x-y$
+then $\Phi_p(x,y)\equiv p x^{p-1}\pmod q$ would force $q=p$,
+yet the $p$-valuation in this case is exactly one. Thus $q\nmid x-y$
+and $x/y$ has order $p$ modulo $q$. In particular $q$ is odd and
+$q\equiv1\bmod 2p$. This gives $a\ge 2p+1$.
+
+Every prime occurring to order one through five in $x^p-y^p$
+divides $x-y$ by \eqref{eq:ordered}, including the prime $p$ by
+Fermat's congruence. Hence $R_p\le |x-y|\le2a$.
+Using \eqref{eq:power} and multiplying the logarithmic comparison
+by $5/6$ gives
+\begin{equation}\label{eq:cut}
+ \big((0.464-1/3)p-5/6\big)\log a
+        \le \tfrac{13}{6}\log2+0.95 .
+\end{equation}
+For $p\ge13$, $a\ge27$ contradicts this, already using
+$\log26>3.25$ and $\log2<0.694$. For $p=11$ the coefficient is
+$0.604$, hence $a<64$ by $\log2>0.693$.
+These rational bounds follow, for instance, from the series
+$\log r=2\sum_{j\ge0} t^{2j+1}/(2j+1)$ with $t=(r-1)/(r+1)$
+and the geometric tail bound.
+
+At eleven, a prime $q\mid z$ is at most $63$ and is $1\bmod22$.
+Only $23$ is possible. Thus $x^{11}\equiv y^{11}\bmod 23^{11}$ with
+$23\nmid xy(x-y)$. Work modulo $N=23^4=279841$.
+The integer $w=133034$ reduces to $2$ modulo $23$ and satisfies
+$w^{11}\equiv1\bmod N$. Its powers give every eleventh root of
+unity modulo $N$, by distinctness modulo $23$ and unique Hensel
+lifting at the simple roots. Up to inversion the nonidentity roots
+are $R=w^j$ with $1\le j\le5$. Swap the two bases if necessary
+and call them $r,s$ with $r/s\equiv R\bmod N$.
+
+For each row below, $RB-A=kN$ and $\gcd(A,B)=1$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$j$ & $R$ & $A$ & $B$ & $k$\\
+\midrule
+1 & 133034 & $-315$ & 61 & 29\\
+2 & 60793 & $-13$ & 290 & 63\\
+3 & 131062 & $-219$ & 79 & 37\\
+4 & 208603 & $-316$ & 55 & 41\\
+5 & 19214 & 347 & 335 & 23\\
+\bottomrule
+\end{tabular}
+\end{center}
+Then $N\mid Br-As$ while $|Br-As|\le63(B+|A|)\le63\cdot682<N$.
+Equality $Br=As$ forces $(r,s)$ to be a nonzero integer multiple
+of $(A,B)$, impossible since $\max(|A|,B)>63$.
+\end{proof}
+
+
+\section{Global powers at five and seven}\label{sec:units}
+
+For the rest of the proof fix $p\in\{5,7\}$. Suppose
+$\Phi_p(X,Y)=p^\eps Z^p$ for coprime nonzero signed integers $X,Y$
+with $X\ne\pm Y$. We use lowercase $x,y$ for coordinates on curves.
+Let $\zeta=\zeta_p$, and put
+\[
+ K=\Q(\zeta),\quad F=\Q_p(\zeta),\quad
+ \vp=\zeta-1,\quad e=p-1,\quad g=e/2.
+\]
+We normalize $v(\vp)=1$, so $v(p)=e$.
+Write $\sigma_s(\zeta)=\zeta^s$ for $s\in\F_p^\times$, $j=\sigma_{-1}$,
+and use the unique place above $p$ to embed $K$ into $F$.
+The ring $\OO_K=\Z[\zeta]$ has class number one in both cases.
+Indeed the Minkowski bound
+\[
+ (4/\pi)^g\,\frac{e!}{e^e}\,\sqrt{p^{p-2}}
+\]
+is less than two at five and less than five at seven, already
+using $\pi>3$. At seven the orders of $2,3$ modulo $7$ are $3,6$,
+so there is no integral ideal of norm $2,3$ or $4$.
+
+\subsection{Detection of units}
+Use the truncated coordinate
+\begin{equation}\label{eq:coord}
+ \OO_F/p\OO_F\simeq \F_p[T]/(T^{p-1}),\qquad \zeta\longmapsto\exp T .
+\end{equation}
+This follows from $\Phi_p(1+W,1)\equiv W^{p-1}\bmod p$ and the
+invertible linear term of $\exp T-1$. Fix a single lift, also called
+$T\in\OO_F$, of this formal variable for the entire argument.
+For instance take $\sum_{a=1}^{p-2}(-1)^{a-1}\vp^a/a$.
+It is a uniformizer with $T/\vp\equiv1\bmod\vp$.
+All exponential and logarithmic expressions in \eqref{eq:coord}
+are truncated polynomials. On a local unit $u$ let $\LL(u)$ be the
+truncated logarithm of its image divided by its constant residue,
+where the division precedes the logarithm. This homomorphism
+vanishes on $p$th powers of local units.
+
+\begin{lemma}\label{lem:unit}
+If $u\in K^\times$ is a unit at $\vp$ and $(u)$ is a $p$th power
+of a fractional ideal, then $\LL(u)$ has no odd term of degree
+greater than one. If $\LL(u)=0$ then $u\in K^{\times p}$.
+\end{lemma}
+\begin{proof}
+By class number one, $u$ is a global unit times a $p$th power in
+$K$ of a local unit. The global units modulo their $p$th powers
+have dimension $g$ over $\F_p$, by Dirichlet's theorem including
+the contribution from $\mu_p$. Consider
+\[
+ \zeta,\qquad W_a=\frac{1-\zeta^a}{1-\zeta},\qquad 2\le a\le g .
+\]
+These are units. We have $\LL(\zeta)=T$ and the coefficients of
+$T,T^2$ in $\LL(W_a)$ are $(a-1)/2,(a^2-1)/24$, respectively.
+At seven the coefficient of $T^4$ is $-(a^4-1)/2880$.
+These follow by expanding $\sum_{b=0}^{a-1}\exp(bT)$ and dividing
+by $a$ before taking the logarithm. Higher odd coefficients vanish
+since $W_a(\zeta^{-1})=\zeta^{1-a}W_a(\zeta)$.
+At five the quadratic coefficient for $a=2$ is nonzero.
+At seven the determinant in degrees two and four for $a=2,3$ is
+nonzero because $(4-1)(9-1)(9-4)=120\not\equiv0\bmod7$ and the
+denominators are units. Thus the displayed units give a basis
+detected by $\LL$, proving both assertions.
+\end{proof}
+
+We will also need a boundary calculation. If $v(u-1)>0$ and $u=w^p$
+in $F$, then $w=1+\vp b$ with $b$ integral, by reduction in $\F_p$.
+The cyclotomic relation gives $p/\vp^{p-1}\equiv-1\bmod\vp$. Hence
+\begin{equation}\label{eq:depth}
+ (1+\vp b)^p\equiv1+(b^p-b)\vp^p\equiv1\pmod{\vp^{p+1}}.
+\end{equation}
+
+\subsection{Three cases for the input}
+Interchange $X,Y$ if needed so that $p\nmid Y$ and put $t=X/Y$.
+By Section~\ref{sec:intro}, $\eps=1$ exactly when $t\equiv1\bmod p$.
+For each nonzero index $a\bmod p$ define the following factors.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Case & Condition modulo $p$ & $U_a$\\
+\midrule
+\ram & $t\equiv1$ & $(X-\zeta^a Y)/(1-\zeta^a)$\\
+\unit & $t\not\equiv0,1$ & $(X-\zeta^a Y)/(-1-\zeta^a)$\\
+\zero & $t\equiv0$ & $Y-\zeta^a X$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case $\prod_{a\ne0} U_a=Z^p$, by symmetry in \zero.
+In \ram\ both numerator and denominator have order one at $\vp$.
+In \unit\ the denominators are global units since their product is
+$\Phi_p(-1,1)=1$. All factors are integral and units at $\vp$.
+Away from $\vp$, a prime dividing two distinct numerators would
+divide both coordinates by subtraction. Thus each $(U_a)$
+is a $p$th power ideal.
+
+In \ram\ set $h=t-1$. If $v_p(h)=1$, then $U_1/Y=1+h/(1-\zeta)$
+differs from one to order exactly $p-2$. The rational unit $Y$
+contributes only a constant before applying the truncated logarithm.
+This gives a nonzero leading term in odd degree $p-2>1$, contrary
+to Lemma~\ref{lem:unit}. Therefore $v_p(h)\ge2$.
+
+In \unit\ the cubic coefficient in $\LL(U_1)$ equals
+$-t(t+1)/(6(t-1)^3)\bmod p$, by expanding
+$\log((t-\exp T)/(t-1))$ at zero. The normalizing denominator
+contributes no cubic term by the calculation for $W_2$. Hence
+$t\equiv-1\bmod p$. Put $h=t+1$ here and $h=t$ in \zero.
+
+For \ram\ and \unit\ let $c=1,-1$, respectively, and put
+$L_a=1/(c-\zeta^a)$. Then $U_a/Y=1+hL_a$. For $a\ne r$ the order
+of $U_a/U_r-1$ is $v(h)-1$ in \ram\ and $v(h)+1$ in \unit,
+by subtraction. In \zero\ use $U_a/Y=1-t\zeta^a$ to obtain
+$v(t)+1$. All these orders are at least $e$, so the ratios have
+zero truncated logarithm. Their fractional ideals are $p$th powers.
+Lemma~\ref{lem:unit} therefore supplies \emph{global} $p$th roots.
+In \unit\ and \zero\ a depth $v_p(h)=1$ would give exact order $p$
+for the difference of the ratio from one, contradicting
+\eqref{eq:depth}. In all three cases we have
+\begin{equation}\label{eq:ratios}
+ l:=v_p(h)\ge2,\qquad U_a/U_r\in K^{\times p}
+ \quad(a,r\in\F_p^\times).
+\end{equation}
+
+\section{A rank bound on one Jacobian}\label{sec:rank}
+For triples $(a,b,r)$ specified in Section~\ref{sec:rows}, put
+$u=U_a/U_r$ and $w=U_b/U_r$. The ratio of the two differences
+$w-1$ and $u-1$ is independent of the input because the common
+denominator cancels. Denote this ratio by $k$, so
+\[
+ w=1+k(u-1).
+\]
+In each instance $k,k-1$ are global units, and $1+k$ is a unit
+at $\vp$. Define
+\begin{equation}\label{eq:curve}
+ \delta=\frac{1-1/k}{2k^g},\qquad
+ C:\ y^2=x^p+\delta^2,\qquad J=\jac(C).
+\end{equation}
+We use the smooth projective model of genus $g$ with unique point
+$\infty$ at infinity. Since $u-w/k=1-1/k$, the difference of
+squares identity and \eqref{eq:ratios} give points in $C(K)$,
+\begin{equation}\label{eq:pts}
+ P=\left(\frac{(uw)^{1/p}}k,\frac{u+w/k}{2k^g}\right),\qquad
+ P_0=(x_0,y_0)=\left(\frac1k,\frac{1+1/k}{2k^g}\right).
+\end{equation}
+The choice of the root at $P$ will be specified locally.
+Note that $2\delta=(k-1)/k^{g+1}$ is a global unit, even above $2$.
+
+\begin{prop}\label{prop:rank}
+For these curves $\rank_{\OO_K}J(K)\le g-1$, with the action
+defined by rotation of the abscissa.
+\end{prop}
+\begin{proof}
+Let $\rho$ act on divisor classes via $(x,y)\mapsto(\zeta x,y)$
+and put $\lambda=1-\rho$. The divisor of $y-y(P)$, counting
+multiplicities, gives $\sum_{a=0}^{p-1}\rho^a=0$ on $J$, since
+classes of points minus $\infty$ generate the geometric Jacobian.
+Thus $\Z[\zeta]$ acts with $\zeta$ acting as $\rho$.
+The endomorphisms $1-\rho^a$, $a=1,\ldots,p-1$, are associates
+and their product is $[p]$. Their degrees equal $p$ since
+$\deg[p]=p^{2g}$ and $2g=p-1$.
+Let $\mathcal D=(0,\delta)-\infty$ and let $D$ be its divisor class.
+The function $f=y-\delta$ has divisor $p\mathcal D$ and $D$
+is nonzero since the curve has positive genus. Rotation fixes it.
+Consequently $D$ generates $J[\lambda]$.
+
+Evaluation of $f$ on moved degree-zero divisors, using norms for
+closed points, induces an injection
+\begin{equation}\label{eq:descent}
+ J(K)/\lambda J(K)\ \lhook\joinrel\longrightarrow\
+ K^\times/K^{\times p}.
+\end{equation}
+We include the pairing argument, cf.\ \cite[Theorem~2.3]{Schaefer}.
+The point at infinity provides rational divisor representatives,
+which may be moved away from the zero and pole of $f$. Weil
+reciprocity gives independence modulo $p$th powers. For $R\in J(K)$
+take $Q$ with $pQ=R$, divisors $B,A$ of $Q,R$ with $A$ rational,
+and a function $h_0$ with divisor $pB-A$. Move $B$ off the support
+of $\mathcal D$ as well. Reciprocity gives
+\[
+ \left(\frac{f(B)}{h_0(\mathcal D)}\right)^p=f(A).
+\]
+For $\tau\in\operatorname{Gal}(\overline K/K)$ the quotient of
+the conjugate of the root by the root is the Weil pairing of
+$\tau Q-Q$ with $D$, up to inversion. Indeed $\tau h_0/h_0$
+has divisor $p(\tau B-B)$, giving the defining pairing formula.
+If $f(A)$ is a $p$th power in $K$, the displayed root is in $K$
+because $\mu_p\subset K$.
+
+Under the principal polarization $\rho^\dagger=\rho^{-1}$.
+Thus $\lambda J[p]$ annihilates $D$ and has the required order
+$p^{2g-1}$ to be its full annihilator. In the case of trivial
+evaluation we conclude $\tau Q-Q\in\lambda J[p]$ for all $\tau$.
+The explicit endomorphism
+\[
+ \eta=\sum_{a=1}^{p-1}(p-a)\rho^{a-1}\in\operatorname{End}_K(J),
+ \qquad \lambda\eta=\eta\lambda=[p],
+\]
+kills $\lambda J[p]$, so $\eta Q$ is a rational $\lambda$-preimage of
+$R$. Conversely evaluation kills $\lambda J(K)$ by $f\circ\rho=f$.
+This proves \eqref{eq:descent}.
+
+For each closed point we take integer-normalized valuations in its
+field of definition. At each finite place, including the dyadic ones,
+the two factors
+$y\pm\delta$ at a point of nonzero finite abscissa differ by a unit.
+If one valuation is negative both are equal. Otherwise at most one
+is positive. The sum is divisible by $p$ since the product is $x^p$.
+Oddness of $p$ therefore implies $p$-divisibility of each valuation.
+At $(0,-\delta)$ the value of $f$ is the unit $-2\delta$.
+Taking norms preserves this divisibility. By class number one the
+image in \eqref{eq:descent} is represented by global units modulo
+powers, of dimension $g$.
+
+Let $T_{\rm tor}$ denote the torsion subgroup of $J(K)$.
+It contributes one dimension, since
+$|T_{\rm tor}/\lambda T_{\rm tor}|=|T_{\rm tor}[\lambda]|=p$
+and every preimage of a torsion point under an isogeny is torsion.
+By Mordell--Weil, the quotient by torsion is finitely generated.
+It is torsion-free over $\OO_K$ since every nonzero cyclotomic
+integer divides a nonzero rational integer. Localizing at $(1-\zeta)$
+gives a free module over a discrete valuation ring, whose rank equals
+the dimension of its reduction modulo $\lambda$. The rank is therefore
+at most $g-1$.
+\end{proof}
+
+
+\section{The local logarithms}\label{sec:local}
+Let $\log_i$ be the abelian logarithm paired with the differential
+$x^{i-1}\,dx/(2y)$, $1\le i\le g$. In the discs used below the
+ordinate is a unit. The abscissa is a parameter and the binomial
+series gives a unique analytic branch of the ordinate through the
+chosen point. At $P_0$ we take the branch with
+$|x/x_0-1|_p<1$ and $|y/y_0-1|_p<1$.
+On such an open disc differences of logarithms are
+computed by the convergent primitive of the differential
+\cite[Definition~3.1 and Lemma~3.23]{KRZB}. This is a local statement,
+including when the complete curve has bad reduction.
+
+The abelian logarithm of an $F$-rational point lies in
+$\operatorname{Lie}(J)(F)$, so its coordinates lie in $F$.
+For a class $R\in J(K)$ use the normalized row
+\begin{equation}\label{eq:twist}
+ \mathcal L_i(R)=
+ \sigma_{1/i}\left(\frac{\log_i(R)}{x_0^i/(2iy_0)}\right),
+ \qquad 1\le i\le g ,
+\end{equation}
+where $1/i$ denotes the inverse of $i$ modulo $p$.
+Rotation multiplies the $i$th differential by $\zeta^i$. Thus the
+effect on \eqref{eq:twist} is multiplication by the same scalar
+$\zeta$ in every column. The row map is $\OO_K$-linear and kills
+torsion. It therefore extends to an $F$-linear map
+$J(K)\otimes_{\OO_K}F\longrightarrow F^g$. By
+Proposition~\ref{prop:rank} its image has dimension at most $g-1$.
+This bounds the span of the already twisted rows.
+We may take row combinations
+over $F$ and apply one invertible change of columns to the entire
+matrix. We will obtain $g$ independent rows for each case.
+
+\subsection{The center}
+We claim that the row of $[P_0-\infty]$ is
+$\mathbf 1+O(\vp^e)$, with the error understood entrywise in $F$.
+The relation on rotations gives
+\[
+ p[P_0-\infty]=\sum_{a=1}^{p-1}[P_0-\rho^a P_0].
+\]
+All the rotates have ordinate $y_0$, a unit, and lie in the same
+disc $|s|_p<1$ for $s=x/x_0-1$, with $s_a=\zeta^a-1$.
+After removing $x_0^i/(2y_0)$ the integrand is
+\[
+ G_i(s)=(1+s)^{i-1}
+ \left(1+\frac{x_0^p}{y_0^2}\big((1+s)^p-1\big)\right)^{-1/2}.
+\]
+Its coefficients are integral since $-1/2\in\Z_p$. Through degree
+$p-1$ they agree modulo $p$ with those of $(1+s)^{i-1}$. Write
+$G_i=\sum_{n\ge1}c_n s^{n-1}$. The normalized average before
+multiplication by $i$ and inverse embedding is
+\[
+ -\frac1p\sum_{n\ge1}\frac{c_n}{n}\,S_n,\qquad
+ S_n=\sum_{a=1}^{p-1}(\zeta^a-1)^n\in\Z .
+\]
+The minus sign records the path from $s_a$ to zero.
+Expanding and summing over the roots gives $S_n=p(-1)^n$ for
+$1\le n<p$. At the only boundary term, $S_p=p((-1)^p+1)=0$
+\emph{in $\Z$}, so both powers of $p$ in its denominator are harmless.
+For $n>p$ each summand has order $n$ and $S_n$ is rational, whence
+\[
+ v_p(S_n)\ge\lceil n/e\rceil\ge 2+v_p(n).
+\]
+For the last inequality, if $v_p(n)=0$ use $n>p$. At valuation one
+use $n\ge2p$. At valuation $a\ge2$ use
+$n/e\ge p^a/(p-1)>p^{a-1}\ge a+1$.
+The tail thus vanishes modulo $p$. The finite remaining expression
+modulo $p$ is the integral of the polynomial $(1+s)^{i-1}$ from
+$-1$ to $0$, equal to $1/i$. This proves the claim using
+\eqref{eq:twist}.
+
+\subsection{Variation from the center}
+Put $z=(u-1)/p$ and $M=v(z)$. Here $z$ is a local parameter,
+unrelated to the integer in \eqref{eq:norm}. In our applications
+$M\ge3$. The near-one branch is
+\[
+ x=x_0\big((1+pz)(1+kpz)\big)^{1/p},\qquad y=y_0+pz/k^g.
+\]
+It is defined by the convergent logarithm and exponential with
+$v(x/x_0-1)>1$. It is unique with this property since every
+nonidentity $p$th root of unity differs from one to order exactly
+one. At the input it is global by \eqref{eq:ratios}, since $K$
+contains all the roots of $X^p-uw$.
+
+We have $dx/dz=x(1/u+k/w)$ and $2y=(ku+w)/k^{g+1}$, so
+\[
+ \frac{x^{i-1}}{2y}\frac{dx}{dz}=k^{-g}x^{i-p}.
+\]
+Consequently the normalized primitive before applying the embedding
+in \eqref{eq:twist} satisfies
+\[
+ F_i(z)=\frac{\log_i[P-P_0]}{x_0^i/(2iy_0)},\qquad
+ F_i'(z)=i(1+k)\big((1+pz)(1+kpz)\big)^{i/p-1}.
+\]
+The coefficient of degree $n$ of $F_i$ has valuation at least
+$-e v_p(n!)$. Indeed the degree-$a$ binomial coefficients in each
+factor of the derivative have only $a!$ left as a possible denominator
+after scaling by $p^a$. If $a+b=n-1$ then $a!b!\mid(n-1)!$,
+and integration divides by $n$. Since $e v_p(n!)\le n-1$, all terms
+of degree at least three have valuation at least $3M-2$. In particular
+\begin{equation}\label{eq:variation}
+ F_i(z)=i(1+k)z+\tfrac12 i(i-p)(1+k)^2z^2+O(\vp^{3M-2}).
+\end{equation}
+
+\section{Independent rows in the three cases}\label{sec:rows}
+\subsection{A common curve for the ramified and unit cases}
+Choose $(a,b,r)=(1,2,4)$ in \ram\ and $(1,-1,-2)$ in \unit.
+The indices are distinct and nonzero modulo both primes. Substituting
+the formulas for $L_s$ gives in both cases
+\[
+ k=\frac{L_b-L_r}{L_a-L_r}=\frac{\zeta}{1+\zeta+\zeta^2},
+ \qquad k-1=-\frac{1+\zeta^2}{1+\zeta+\zeta^2}.
+\]
+The denominators and numerators are global units, by writing sums
+of roots as ratios of cyclotomic differences. Also $jk=k$ and the
+residue of $k$ is $1/3$, so $1+k$ is a local unit. Set
+\[
+ d=-1\ \mathrm{(RAM)},\qquad d=1\ \mathrm{(UNIT)},\qquad
+ K_*=(1+k)(L_a-L_r)=L_a+L_b-2L_r .
+\]
+We have $v(K_*)=d$ and $jL_s=c-L_s$ for $c=\pm1$.
+Using the common denominator gives
+\[
+ z=\frac{h(L_a-L_r)}{p(1+hL_r)},\qquad M=e(l-1)+d,
+\]
+and, since $h$ is rational,
+\begin{equation}\label{eq:sym}
+ z+jz=\frac{h^2(L_a-L_r)(jL_r-L_r)}
+                  {p(1+hL_r)(1+h\,jL_r)},\qquad v(z+jz)=2M+e .
+\end{equation}
+Indeed $v(jL_r-L_r)=d$. Both $k$ and $\delta$ are fixed by $j$,
+so the conjugate point $jP$ belongs to the same curve and corresponds
+to $jz$ by the near-one condition.
+
+Since $v(hL_r)\ge M+e-1$, equations \eqref{eq:variation} and
+\eqref{eq:sym} give
+\begin{align*}
+ F_i(z)&=i(h/p)K_*+O(\vp^{2M}),\\
+ F_i(z)+F_i(jz)&=i^2(h/p)^2K_*^2+
+             O(\vp^{2M+\min(e-1,M-2)}).
+\end{align*}
+For the second row, the linear terms have sum of order at least
+$2M+e$. In the quadratic terms $jz=-z+O(\vp^{2M+e})$,
+replacing $i-p$ by $i$ costs $e$ orders and removing the squared
+denominator introduces an error of order at least $2M+M+e-1$.
+The remaining bound follows from the tail in \eqref{eq:variation}.
+
+Apply $\sigma_{1/i}$ to column $i$ \emph{first}, then divide the two
+rows by $(h/p)T^d$ and $(h/p)^2 T^{2d}$, respectively. These last
+scalars use the same fixed $T$ in every column, outside the embeddings.
+With $s_*=(h/p)T^d$, $V_i=i\,\sigma_{1/i}(K_*)/T^d$ and
+$\nu=\min(e-1,M-2)$, the column calculation is
+\[
+ \begin{pmatrix}s_*^{-1}&0\\0&s_*^{-2}\end{pmatrix}
+ \begin{pmatrix}
+   \sigma_{1/i}(F_i(z))\\
+   \sigma_{1/i}(F_i(z)+F_i(jz))
+ \end{pmatrix}
+ =
+ \begin{pmatrix}
+   V_i+O(\vp^M)\\ V_i^2+O(\vp^\nu)
+ \end{pmatrix}.
+\]
+The same diagonal matrix acts on every column. Replacing the chosen lift by
+$T+O(\vp^e)$ would change $V_i$ by only $O(\vp^{e-1})$,
+because $V_i$ is a unit and the relative change of $T$ has that order.
+
+\subsection{The ramified case}
+In \ram, $\vp/(1-\zeta^s)\equiv-1/s\bmod\vp$. Thus
+$V_i\equiv-i^2\bmod\vp$, using $-1-1/2+2/4=-1$.
+Here $M\ge e-1\ge3$. Use the center and first variation at five,
+and add the symmetric variation at seven. Their reductions form
+a Vandermonde matrix in $-i^2$ for $1\le i\le g$. These residues
+are distinct since $i+j<p$ in this range. This contradicts
+Proposition~\ref{prop:rank}.
+
+\subsection{The unit case}
+In \unit\ we have $K_*=(\zeta^2-1)/(\zeta^2+1)$ and $M\ge e+1$.
+By \eqref{eq:coord}, $\sigma_{1/i}K_*$ is represented by
+$\tanh(T/i)$ modulo $T^e$. We need only the initial terms
+\begin{equation}\label{eq:unit}
+ V_i=1-\frac{T^2}{3i^2}+O(\vp^3).
+\end{equation}
+The center, first variation and symmetric variation have entries
+$1,V_i,V_i^2$ modulo $\vp^{e-1}$. At seven this follows from
+$M\ge7$ and $\min(e-1,M-2)\ge5$. At both primes subtract the center from the first
+variation and divide by $T^2$. The new row has residue
+$-1/(3i^2)$. At seven also subtract twice the original first
+variation from the symmetric row and add the center.
+The resulting entry is
+\[
+ (V_i-1)^2+O(\vp^5).
+\]
+After division by $T^4$ the error is in the maximal ideal and the
+residue is $1/(9i^4)$ by \eqref{eq:unit}. In particular the
+unknown higher coefficients of $V_i$ cancel before the final
+division. We again have $g$ independent rows, now by Vandermonde
+in $-1/(3i^2)$, contrary to Proposition~\ref{prop:rank}.
+
+\subsection{The zero case}
+Use $(a,b,r)=(1+s,2+s,3+s)$ for $0\le s<g$.
+All the indices are nonzero and the common ratio is
+$k=\zeta/(1+\zeta)$. Both $k$ and $k-1=-1/(1+\zeta)$ are global
+units and $1+k$ reduces to $3/2$. This gives one fixed curve
+for all the translates. No conjugation symmetry is needed.
+Now
+\[
+ z_s=\frac{t(\zeta^3-\zeta)\zeta^s}{p(1-\zeta^{3+s}t)},\qquad
+ v(z_s)=M=e(l-1)+1\ge e+1 .
+\]
+Equation \eqref{eq:variation} yields
+$F_i(z_s)=i(1+k)t(\zeta^3-\zeta)\zeta^s/p+O(\vp^{2M})$.
+After applying the inverse embeddings, divide column $i$ by
+$\sigma_{1/i}(i(1+k)t(\zeta^3-\zeta)/p)$, of order $M$.
+This leaves the matrix $\zeta^{s/i}+O(\vp^M)$.
+Take the $a$th forward difference of its rows at $s=0$ and divide
+by $\vp^a$ for $0\le a<g$. This is an invertible row operation.
+The resulting entries are
+\[
+ \left(\frac{\zeta^{1/i}-1}{\vp}\right)^a+O(\vp^{M-a})
+       \equiv i^{-a}\pmod{\vp}.
+\]
+Vandermonde in $i^{-1}$ gives the last contradiction.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:large} excludes \eqref{eq:ordered} at every
+prime at least eleven. For the other two primes, cancellation of the
+nonzero factor $x-y$ gives exactly the equation excluded in the
+three cases above. The initial evaluation on the axes and equal
+absolute values completes the classification. Taking ideal norms
+gives the claimed implication for the original formulation.
+\end{proof}
+
+\section{Scope of the calculation and verification}\label{sec:scope}
+The five rows of Section~\ref{sec:large} can be checked by integer
+arithmetic. The proof in Sections~\ref{sec:units}--\ref{sec:rows}
+uses no search over input heights. For comparison with the local
+calculations, the three residue determinants in the order
+\ram, \unit, \zero, retaining the row factors shown above, are
+$(2,4,2)$ at five and $(6,6,5)$ at seven.
+
+The accompanying Lean proof uses a second estimate, with the
+same leading coefficient $0.464$. Under the multiplicity hypotheses
+of Theorem~\ref{thm:height}, $\max(U,V)\le2T$ and $\log T\ge27$,
+its numerical input is
+\[
+ 0.464\log T-\tfrac56\log M
+   \le \tfrac43\log2+\tfrac13\log T+2.861 .
+\]
+This follows already from \eqref{eq:coarse}. A separate formal
+derivation assumes the OpenAI formal proposition
+\texttt{Spectral.SpectralInequality} and applies the cyclic deduction
+at interval endpoint $3$. This is a different formulation from the
+single-point input in Section~\ref{sec:spectral}. It gives the exponent $98/625$ of \eqref{eq:power}
+with $\exp(-3.4332)$ in place of $\exp(-57/50)$. It excludes
+primes at least $17$ and bases at least $4096$ for $p\ge11$.
+Kernel-checked congruence certificates cover the remaining
+range at $11$ and $13$.
+
+For all primes together the formal classification still takes
+the cases five and seven as inputs. An alternative formal endpoint
+reduces these cases to the dimension bound and the construction
+of sufficiently precise local rows. The descent and the local
+integration proving those inputs are written arguments. The
+identification of the polynomial with the field norm is also
+part of the written proof. Verification of these implications
+does not certify their hypotheses.
+
+\subsection*{Comparison of the two bounds}
+The interval estimate in Section~\ref{sec:spectral} and the formal
+spectral proposition lead to different constants. For clarity,
+the following table records the two deductions. The loss is the
+constant $C$ in
+\[
+  \log R_n\ge \frac{98n}{625}\log|x|-\frac85\log2-C .
+\]
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Argument & $C$ & Small bases left at large primes\\
+\midrule
+Sections~\ref{sec:triple}--\ref{sec:large} & $1.14$ & $p=11$, $\abs{x}<64$\\
+Formal spectral implication & $3.4332$ & $p=11,13$, $\abs{x}<4096$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal estimate for $R_n$ also holds when $\log T<27$,
+by $R_n\ge1$ and $(98/625)27<3.4332+(8/5)\log2$.
+The two constant terms arise from multiplying $0.95$ and $2.861$
+by $6/5$, respectively.
+The proof of Corollary~\ref{cor:power} counts all primes of
+multiplicity at most five, including those occurring at smaller
+indices. For comparison, Pineda Montoya \cite[Theorem~A]{PM}
+studies asymptotic bounds for simple primitive factors under a
+height hypothesis.
+
+\begin{thebibliography}{KRZB}
+\raggedright
+\bibitem[B]{B}
+OpenAI, \emph{Beal's conjecture and primes of order three},
+\preprint{Beals-conjecture-and-primes-of-order-three-December-14-2026}{preprint},
+14 December 2026, revision \texttt{d8a83e95}, \S\S3--4.
+
+\bibitem[BM]{BM}
+B.~Bartolom\'e and P.~Mih\u{a}ilescu,
+\emph{Beyond and slightly aside of the Fermat Desert},
+\arx{2108.08572v4}{2108.08572v4}, 22 September 2025.
+
+\bibitem[GQ]{GQ}
+G.~Gras and R.~Qu\^eme,
+\emph{Vandiver papers on cyclotomy revisited and Fermat's Last Theorem},
+Publ. Math. Besan\c con Alg\`ebre Th\'eorie Nombres (2012), no.~2,
+\href{https://doi.org/10.5802/pmb.a-146}{doi:10.5802/pmb.a-146}.
+
+\bibitem[HK]{HK}
+E.~Halberstadt and A.~Kraus, \emph{Une conjecture de Lebesgue},
+J. London Math. Soc. (2) \textbf{69} (2004), 291--302,
+\href{https://doi.org/10.1112/S0024610703005106}{doi:10.1112/S0024610703005106}.
+
+\bibitem[KRZB]{KRZB}
+E.~Katz, J.~Rabinoff and D.~Zureick-Brown,
+\emph{Uniform bounds for the number of rational points on curves
+of small Mordell--Weil rank}, \arx{1504.00694v3}{1504.00694v3}.
+
+\bibitem[PM]{PM}
+S.~Pineda Montoya, \emph{Large primitive prime factors of cyclotomic
+values and Stewart's 1977 conjecture},
+\href{https://hexagonmath.org/2612.02055v1}{Hexagon 2612.02055v1},
+14 December 2026.
+
+\bibitem[S]{S}
+OpenAI, \emph{Absolute spectral height inequalities on the projective line},
+\preprint{Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026}{preprint},
+14 December 2026, revision \texttt{d8a83e95}, \S\S2.1, 2.3 and 3.4.
+
+\bibitem[Sch]{Schaefer}
+E.~F. Schaefer, \emph{Computing a Selmer group of a Jacobian using
+functions on the curve}, \arx{1507.08325}{1507.08325}.
+
+\bibitem[T]{Ter}
+G.~Terjanian, \emph{Sur une question de V.~A. Lebesgue},
+Ann. Inst. Fourier \textbf{37} (1987), no.~3, 19--37,
+\href{https://doi.org/10.5802/aif.1096}{doi:10.5802/aif.1096}.
+\end{thebibliography}
+\end{document}

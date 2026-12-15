@@ -1,0 +1,30 @@
+cff-version: "1.2.0"
+title: "The Strong Fermat equation via cyclic heights and two Jacobians"
+message: "Please cite this project and specify the release or commit you used."
+type: software
+authors:
+  - family-names: Roguski
+    given-names: Grzegorz
+    orcid: "https://orcid.org/0009-0005-8544-3373"
+    email: g.d.roguski@gmail.com
+repository-code: "https://github.com/gdroguski/strong-fermat"
+license: Apache-2.0
+keywords:
+  - "Strong Fermat conjecture"
+  - "Cyclotomic fields"
+  - "Diophantine equations"
+  - "Heights"
+  - "Jacobians"
+  - "Lean 4"
+  - "Formal verification"
+abstract: >-
+  This research draft studies the Strong Fermat equation of Gras and Quême.
+  It proposes a classification of primitive signed solutions for every prime
+  greater than three. The large-prime argument uses a cited spectral height
+  inequality. At five and seven the paper uses cyclotomic descent and local
+  logarithms on Jacobians. The standalone Lean 4 development proves the
+  arithmetic implications from explicit hypotheses, a bound for the product
+  of low-multiplicity primes in power differences, and an unconditional
+  finite exclusion at eleven and thirteen. The power-difference bound uses
+  the same height hypothesis. A separate development checks the reduction
+  from a formal spectral inequality.

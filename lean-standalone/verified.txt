@@ -1,0 +1,24 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking StrongFermat
+'StrongFermat.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.power_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.finite_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.ge_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.norm_ge_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.ramification_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.norm_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.SmallResidues.rank_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.SmallResidues.rank_approx_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.SmallResidues.rank_approx_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.small_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.norm_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying StrongFermat
+Target theorems with proofs: {'StrongFermat.norm_from_rows': 1}
+Exported axiom records: Classical.choice, Quot.sound, propext
+Quotient primitives are represented separately.
+Export records: 3863202
+Stream SHA256: 41793c4841a081ed6ebbde8aca76b035d32c1ef17d30bd517c71d0fd7aa2055a
+con-ron: accepted 34513 declarations (--verified)
