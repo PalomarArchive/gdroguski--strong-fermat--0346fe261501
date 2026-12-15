@@ -30,10 +30,12 @@ The temporary port changes only three proof lines in two upstream files, after h
 OpenAI’s [formal guide](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md) distinguishes its Lean route from the manuscripts. The paper’s Corollary 3.5 is used as a written theorem. The Lean proof here follows the formal spectral interface and cyclic deduction. These are separate routes with similar numerical behavior.
 
 At multiplicity threshold 11, the degree-six interval score for endpoint $q$ is
+
 $$
- \frac{2}{q-1}\left(\sqrt{q\,120/121}\,
+ \frac{2}{q-1}\left(\sqrt{q \cdot 120/121}\,
      \frac{(3/4)^{1/8}+12^{-1/8}}{2}-1\right).
 $$
+
 At $31/8$ it is approximately $0.461927$. At $3$ it is approximately $0.4641425$. The local [FermatBridge.lean](FermatBridge.lean) proves validity at $0.464$ and expense at most $2.861$ using the upstream interval tactic. The arithmetic gets $(6/5)(0.464-1/3)=98/625$ with logarithmic loss $(6/5)2.861=3.4332$. The numerical inequalities themselves are checked in Lean. No decimal approximation is supplied as a proof.
 
 ## Adaptations and license

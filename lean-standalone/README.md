@@ -31,7 +31,7 @@ The second command also streams the proof of `StrongFermat.norm_from_rows` throu
 | `power_difference_of_height` | A lower bound for the product of low-multiplicity primes for every integer $n\ge11$ | Height inequality |
 | `exclude_bounded_eleven_thirteen` | No ordered solution for $p=11,13$ and $\lvert x\rvert<4096$ | None |
 
-The classifications include signed inputs, the axes and **any** natural exponent $e$. They force $z=1$ and one of the eight pairs in Theorem 1.1. The ordered exclusions concern coprime integers satisfying $0<\lvert y\rvert<\lvert x\rvert$, $e\in\{0,1\}$ and $x^p-y^p=(x-y)p^e z^p$. In the classification the change of variables is $x=u,\ y=-v$ followed by ordering the absolute values.
+The classifications include signed inputs, the axes and **any** natural exponent $e$. They force $z=1$ and one of the eight pairs in Theorem 1.1. The ordered exclusions concern coprime integers satisfying $0<\lvert y\rvert<\lvert x\rvert$, $e \in \lbrace 0, 1 \rbrace$ and $x^p-y^p=(x-y)p^e z^p$. In the classification the change of variables is $x=u,\ y=-v$ followed by ordering the absolute values.
 
 ### The numerical hypothesis
 
