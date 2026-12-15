@@ -25,6 +25,7 @@ sources:
   - title: "The Strong Fermat equation via cyclic heights and two Jacobians"
     authors: ["Grzegorz Roguski"]
     type: paper
+    id: "https://doi.org/10.5281/zenodo.25251518"
     location: "Companion manuscript in paper/strong_fermat.tex, Theorem 1.1 and Sections 3 and 8"
     relationship: formalizes
     license: Apache-2.0

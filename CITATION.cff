@@ -8,7 +8,12 @@ authors:
     orcid: "https://orcid.org/0009-0005-8544-3373"
     email: g.d.roguski@gmail.com
 repository-code: "https://github.com/gdroguski/strong-fermat"
+url: "https://doi.org/10.5281/zenodo.25251517"
 license: Apache-2.0
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25251517"
+    description: "Zenodo Concept DOI (resolves to the latest version)"
 keywords:
   - "Strong Fermat conjecture"
   - "Cyclotomic fields"
@@ -18,7 +23,7 @@ keywords:
   - "Lean 4"
   - "Formal verification"
 abstract: >-
-  This research draft studies the Strong Fermat equation of Gras and Quême.
+  This preprint studies the Strong Fermat equation of Gras and Quême.
   It proposes a classification of primitive signed solutions for every prime
   greater than three. The large-prime argument uses a cited spectral height
   inequality. At five and seven the paper uses cyclotomic descent and local

@@ -1,13 +1,11 @@
-\documentclass[11pt,a4paper,reqno]{amsart}
-\usepackage[margin=29mm,top=27mm,bottom=28mm,headsep=11mm]{geometry}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.1in]{geometry}
 \usepackage{amssymb,amsmath,booktabs,microtype}
-\usepackage{xcolor}
-\definecolor{ink}{RGB}{23,60,88}
-\definecolor{link}{RGB}{14,91,117}
-\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=OliveGreen,urlcolor=RoyalBlue]{hyperref}
 \hypersetup{pdftitle={The Strong Fermat equation via cyclic heights and two Jacobians},
   pdfauthor={Grzegorz Roguski},
-  pdfsubject={Research draft for independent review}}
+  pdfsubject={Strong Fermat conjecture, cyclic heights and Jacobians}}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\R}{\mathbb R}
@@ -40,12 +38,16 @@
 \newtheorem{cor}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
-\setlength{\emergencystretch}{1.2em}
+\setlength{\emergencystretch}{1.5em}
 \raggedbottom
 \allowdisplaybreaks[1]
-\title[The Strong Fermat equation]{The Strong Fermat equation via cyclic heights\\ and two Jacobians}
+\title[The Strong Fermat equation]{The Strong Fermat equation via\\ cyclic heights and two Jacobians}
 \author{Grzegorz Roguski}
-\date{15 December 2026 \quad$\cdot$\quad Draft for independent review}
+\email{g.d.roguski@gmail.com}
+\date{December 15, 2026}
+\subjclass[2020]{Primary 11D41; Secondary 11G30, 11Y40}
+\keywords{Strong Fermat conjecture, cyclotomic fields, Diophantine equations, heights, Jacobians, Lean 4}
+
 \begin{document}
 \begin{abstract}
 We propose a proof of the Strong Fermat conjecture of Gras and Qu\^eme
@@ -62,7 +64,8 @@ The height argument also gives a uniform estimate for differences
 of powers of arbitrary integer exponent at least eleven.
 \end{abstract}
 \maketitle
-\markboth{GRZEGORZ ROGUSKI \enspace$\cdot$\enspace RESEARCH DRAFT}{THE STRONG FERMAT EQUATION}
+
+\tableofcontents
 
 \section{The equation and the two arguments}\label{sec:intro}
 
@@ -1004,6 +1007,7 @@ indices. For comparison, Pineda Montoya \cite[Theorem~A]{PM}
 studies asymptotic bounds for simple primitive factors under a
 height hypothesis.
 
+\clearpage
 \begin{thebibliography}{KRZB}
 \raggedright
 \bibitem[B]{B}
