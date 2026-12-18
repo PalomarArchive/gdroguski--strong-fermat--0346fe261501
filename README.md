@@ -115,7 +115,7 @@ lake exe cache get
 lake build
 ```
 Every theorem uses only the standard axioms `[propext, Classical.choice, Quot.sound]` (`0` `sorry`, `0` `native_decide`). See [`lean-standalone/README.md`](lean-standalone/README.md) for clean proof replay (`REPLAY=1 ./verify.sh`, transcript in [`verified.txt`](lean-standalone/verified.txt)) and local kernel comparison ([`comparison.txt`](lean-standalone/comparison.txt)). Public sandboxed verification checking [`Challenge.lean`](lean-standalone/Challenge.lean) against [`Solution.lean`](lean-standalone/Solution.lean) with `Comparator` (`bubblewrap v0.12.0`) and the independent Lean kernels `con-ron` (`29,939` declarations) and `nanoda` (at commit `eacf2e1`) is available at:
-* **Official Palomar Registry verification run:** [`PalomarRegistry/PalomarSubmission` run `#50036619285`](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50036619285) *(awaiting editorial review & registration)*
+* **Official Palomar Registry verification run:** [`PalomarRegistry/PalomarSubmission` run `#50036619285`](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50036619285) *(editorial review passed with `0` warnings; registration consented and queued for Palomar Registry publication)*
 * **Repository preflight workflow run:** [`gdroguski/strong-fermat` run `#49624417597`](https://github.com/gdroguski/strong-fermat/actions/runs/49624417597)
 
 ### Optional `openai/math` Spectral Bridge (`lean-openai/`)
