@@ -63,7 +63,7 @@ The two modules are built separately. Run `lake build Challenge Solution` to ins
 | Formalization metadata | [`lean-standalone/formalization.yaml`](formalization.yaml) |
 | License | [Root Apache 2.0 license](../LICENSE) |
 
-The manual [Palomar Mechanical Preflight](../.github/workflows/palomar-preflight.yml) invokes the pinned reusable workflow on the selected GitHub revision ([passing sandboxed run `#49624417597` at `eacf2e1`](https://github.com/gdroguski/strong-fermat/actions/runs/49624417597): `Comparator`, `con-ron` on 29,939 declarations, and `nanoda`). This checks the build without making a registry submission. Official registration is separate.
+The manual [Palomar Mechanical Preflight](../.github/workflows/palomar-preflight.yml) invokes the pinned reusable workflow on the selected GitHub revision ([official Palomar Registry record `PALOMAR-2026-12-19-000162`](https://palomar-registry.org/records/PALOMAR-2026-12-19-000162/), [`PalomarSubmission` verification run `#50036619285`](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50036619285), and [passing preflight run `#49624417597` at `eacf2e1`](https://github.com/gdroguski/strong-fermat/actions/runs/49624417597): `Comparator`, `con-ron` on 29,939 declarations, and `nanoda`).
 
 For a **trusted local checkout only** on macOS, the [comparison script](compare-local.sh) exports the four targets, audits the proof records, runs con-ron and compares the fresh exports. It requires the Lean 4.35 verification tools and Python 3. The explicit option acknowledges that Comparator's Linux sandbox is unavailable here. Never use this mode on untrusted code.
 
