@@ -1,10 +1,10 @@
 # The Strong Fermat Equation via Cyclic Heights and Two Jacobians
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25251517-007ec6)](https://doi.org/10.5281/zenodo.25251517) [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--8544--3373-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0005-8544-3373) [![Palomar Registry](https://img.shields.io/badge/Palomar_Registry-PALOMAR--2026--12--19--000162-2ea44f)](https://palomar-registry.org/records/PALOMAR-2026-12-19-000162/)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25251517-007ec6)](https://doi.org/10.5281/zenodo.25251517) [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--8544--3373-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0005-8544-3373) [![Palomar Registry](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000162.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000162&version=1)
 
 **Author:** Grzegorz Roguski ([ORCID `0009-0005-8544-3373`](https://orcid.org/0009-0005-8544-3373) · `g.d.roguski@gmail.com`)  
 **Paper:** [`paper/strong_fermat.pdf`](paper/strong_fermat.pdf) ([LaTeX source](paper/strong_fermat.tex)) · [Zenodo `v1.0.1` (`10.5281/zenodo.25251711`)](https://doi.org/10.5281/zenodo.25251711)  
-**Lean 4 Formalizations:** [`lean-standalone/`](lean-standalone/) (self-contained `Mathlib` `v4.35.0` package · [Palomar Registry `PALOMAR-2026-12-19-000162`](https://palomar-registry.org/records/PALOMAR-2026-12-19-000162/) · [dual-kernel + `Comparator` run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50036619285) · [repo CI run](https://github.com/gdroguski/strong-fermat/actions/runs/49624417597)) · [`lean-openai/`](lean-openai/) (`openai/math` spectral bridge) · [`verification/`](verification/) (reproducible Python checks)
+**Lean 4 Formalizations:** [`lean-standalone/`](lean-standalone/) (self-contained `Mathlib` `v4.35.0` package · [Palomar Registry `PALOMAR-2026-12-19-000162`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000162&version=1) · [dual-kernel + `Comparator` run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50036619285) · [repo CI run](https://github.com/gdroguski/strong-fermat/actions/runs/49624417597)) · [`lean-openai/`](lean-openai/) (`openai/math` spectral bridge) · [`verification/`](verification/) (reproducible Python checks)
 
 ---
 
@@ -115,7 +115,7 @@ lake exe cache get
 lake build
 ```
 Every theorem uses only the standard axioms `[propext, Classical.choice, Quot.sound]` (`0` `sorry`, `0` `native_decide`). See [`lean-standalone/README.md`](lean-standalone/README.md) for clean proof replay (`REPLAY=1 ./verify.sh`, transcript in [`verified.txt`](lean-standalone/verified.txt)) and local kernel comparison ([`comparison.txt`](lean-standalone/comparison.txt)). Public sandboxed verification checking [`Challenge.lean`](lean-standalone/Challenge.lean) against [`Solution.lean`](lean-standalone/Solution.lean) with `Comparator` (`bubblewrap v0.12.0`) and the independent Lean kernels `con-ron` (`29,939` declarations) and `nanoda` (at commit `eacf2e1`) is available at:
-* **Official Palomar Registry record:** [`PALOMAR-2026-12-19-000162`](https://palomar-registry.org/records/PALOMAR-2026-12-19-000162/) ([canonical JSON](https://data.palomar-registry.org/entries/PALOMAR-2026-12-19-000162-v1.json) · [`PalomarSubmission` verification run `#50036619285`](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50036619285))
+* **Official Palomar Registry record:** [`PALOMAR-2026-12-19-000162`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000162&version=1) ([canonical JSON](https://data.palomar-registry.org/entries/PALOMAR-2026-12-19-000162-v1.json) · [`PalomarSubmission` verification run `#50036619285`](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50036619285))
 * **Repository preflight workflow run:** [`gdroguski/strong-fermat` run `#49624417597`](https://github.com/gdroguski/strong-fermat/actions/runs/49624417597)
 
 ### Optional `openai/math` Spectral Bridge (`lean-openai/`)
