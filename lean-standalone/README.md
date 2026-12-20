@@ -1,5 +1,7 @@
 # Lean verification of the Strong Fermat reductions
 
+This is the original conditional development registered as Palomar entry 162, version 1. See [lean-complete](../lean-complete/) for the all-prime proof in v2.0.0.
+
 [StrongFermat.lean](StrongFermat.lean) contains the entire arithmetic proof and both certificate tables. Its fourteen imports come from Mathlib. The [companion paper](../paper/strong_fermat.pdf) explains the mathematics in Sections 1–3 and compares the constants in Section 8.
 
 ## Build

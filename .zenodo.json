@@ -1,0 +1,34 @@
+{
+  "title": "The Strong Fermat equation via cyclic heights and two Jacobians",
+  "creators": [
+    {
+      "name": "Roguski, Grzegorz",
+      "orcid": "0009-0005-8544-3373"
+    }
+  ],
+  "description": "<p>We classify the primitive signed solutions of the Strong Fermat equation of Gras and Quême for every prime p greater than three. For coprime integers u and v, the homogeneous norm equation Φₚ(u, −v) = pᵉ zᵖ forces z = 1 and exactly eight possible signed pairs. The corresponding cyclotomic ideal identity gives the same list. Bartolomé and Mihăilescu previously announced the conclusion in arXiv:2108.08572v4. This proof is independent of their splitting argument.</p><p>Version 2.0.0 includes Lean 4 proofs of the polynomial classification and the original ideal implication. The proof uses the spectral theorem in OpenAI’s Beal development at all primes. At seven it combines a height bound with three auxiliary primes. At five it checks three integral binary forms using 1,346 certificate rows. The kernel checks all three computations. The final theorem statements require no separate height, geometry or small-prime hypotheses.</p><p>The paper also presents a separate geometric argument at five and seven and a sharper bound on primes of low multiplicity in differences of powers. Those parts of the written argument remain outside the complete Lean proof. The project involved substantial AI assistance in mathematical exploration, writing, formalization and verification.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "v2.0.0",
+  "access_right": "open",
+  "license": "apache2.0",
+  "language": "eng",
+  "keywords": [
+    "Strong Fermat conjecture",
+    "Cyclotomic fields",
+    "Diophantine equations",
+    "Heights",
+    "Jacobians",
+    "Lean 4",
+    "Formal verification",
+    "Number theory",
+    "Arithmetic geometry"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/gdroguski/strong-fermat/tree/v2.0.0",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}

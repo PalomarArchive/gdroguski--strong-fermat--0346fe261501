@@ -1,5 +1,7 @@
 # The optional spectral bridge
 
+This directory preserves the earlier implication from the spectral statement. See [lean-complete](../lean-complete/) for the proof using the spectral theorem itself.
+
 ## What was checked
 
 [VerifiedSpectral.lean](VerifiedSpectral.lean) plugs the exact proposition `OAI.NumberTheory.Beal.Spectral.SpectralInequality` into the project’s arithmetic. The following three exported theorems passed a fresh, hash-checked build on Lean 4.35.0 and con-ron verification. See [the full transcript](verified.txt).

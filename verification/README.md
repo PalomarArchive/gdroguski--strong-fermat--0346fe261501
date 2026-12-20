@@ -8,6 +8,8 @@ python3 -EB verification/finite_certificate.py
 python3 -EB verification/check_lifts.py
 python3 -EB verification/tiny_check.py
 python3 -EB verification/check_local.py
+python3 -EB verification/check_small_heights.py
+python3 -EB lean-complete/verify_fifth.py
 ~~~
 
 ## Large primes
@@ -30,4 +32,6 @@ The formal estimate in Section 8 leaves a larger range. The next two programs ch
 
 [check_local.py](check_local.py) provides a second check using cyclotomic arithmetic at working modulus $p^{42}$. It constructs the local roots and integrates in the coordinate $s=x/x_0-1$. It checks the full residue matrices using 72 synthetic inputs across three cases at depths two and three for both primes. These examples test the formulas. The uniform estimates, descent and construction of the points are mathematical arguments in the paper.
 
-None of these programs establishes the cited spectral theorem. The Lean build is independent of the Python calculations.
+[check_small_heights.py](check_small_heights.py) checks the contradictions at both formal height cutoffs and the three auxiliary primes at seven. [verify_fifth.py](../lean-complete/verify_fifth.py) checks the three binary forms and all their residue tests with integer arithmetic. See the [certificate guide](../lean-complete/FifthCertificate.md).
+
+The [complete Lean project](../lean-complete/) uses the upstream spectral theorem with its proof. The Lean proofs are independent of these Python checks.

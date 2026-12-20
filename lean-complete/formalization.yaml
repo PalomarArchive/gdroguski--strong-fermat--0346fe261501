@@ -1,0 +1,131 @@
+version: "v0.4"
+project:
+  name: "The Strong Fermat conjecture for every prime greater than three"
+  description: >-
+    For every prime p greater than three, coprime signed integers u and v
+    satisfying the homogeneous equation Phi_p(u,-v) = p^e z^p have z = 1
+    and belong to an explicit list of eight pairs. The exponent e is an
+    arbitrary natural number in the hypothesis. The same list follows
+    from the corresponding equality of cyclotomic ideals for any integral
+    auxiliary ideal. Both statements are proved in Lean. The proof uses
+    the spectral inequality from the OpenAI Beal development, cyclotomic
+    descent and finite congruence certificates.
+  authors: ["Grzegorz Roguski"]
+  license: Apache-2.0
+  responsible_maintainers: ["Grzegorz Roguski"]
+
+classification:
+  arxiv: [math.NT, math.AG]
+  msc2020: ["11D41", "11G30", "11Y40"]
+
+sources:
+  - title: "Vandiver papers on cyclotomy revisited and Fermat's Last Theorem"
+    authors: ["Georges Gras", "Roland Quême"]
+    type: article
+    id: "https://doi.org/10.5802/pmb.a-146"
+    location: "Conjecture 2.4, page 50"
+    relationship: independently-proves
+    note: "The ideal implication is stated using an arbitrary primitive root and an arbitrary integral ideal."
+  - title: "The Strong Fermat equation via cyclic heights and two Jacobians"
+    authors: ["Grzegorz Roguski"]
+    type: preprint
+    id: "https://github.com/gdroguski/strong-fermat/blob/v2.0.0/paper/strong_fermat.pdf"
+    location: "Theorem 1.1 and the ideal formulation in Section 1. Section 8 describes the formal proof."
+    relationship: formalizes
+    license: Apache-2.0
+    author_endorsement: participated
+    note: "The earlier release, DOI 10.5281/zenodo.25251711, contains the conditional formalization."
+  - title: "Beyond and slightly aside of the Fermat Desert"
+    authors: ["Boris Bartolomé", "Preda Mihăilescu"]
+    type: preprint
+    id: "https://arxiv.org/abs/2108.08572v4"
+    location: "Theorem 1"
+    relationship: background
+    note: "An earlier announcement. The proof submitted here does not use its splitting argument."
+  - title: "Beal's conjecture and primes of order three"
+    authors: ["OpenAI"]
+    type: preprint
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf"
+    location: "Sections 3 and 4 and the Lean proof of the spectral theorem"
+    relationship: adapts
+    note: "The cyclic estimates are specialized and extended to the small primes. The spectral theorem itself is imported with its proof."
+  - title: "Absolute spectral height inequalities on the projective line"
+    authors: ["OpenAI"]
+    type: preprint
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf"
+    location: "Corollary 3.5"
+    relationship: background
+    note: "The paper's first proof uses this version of the interval estimate."
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000162&version=1"
+    relationship: builds-on
+    note: "Earlier lean-standalone project in the same repository. The complete proof establishes the former height and small-prime inputs and adds the ideal implication."
+  - id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean"
+    relationship: adapts
+    note: "The repository supplies 807 upstream modules with thirteen documented Lean compatibility edits. It also adapts the cyclic estimate and uses the upstream spectral inequality."
+
+status:
+  scope: >-
+    The two compared declarations classify all primitive signed inputs in
+    the polynomial and ideal formulations. No height or small-prime exclusion
+    is an extra premise. The proof at 5 and 7 uses spectral estimates and
+    congruences. The separate Jacobian descent and local integration of
+    Sections 5 to 7 of the paper are outside the compared proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex", "Google Gemini"]
+      framework: "Codex and T3 Code"
+      tool_setup: "AI-assisted exploration, Lean 4 proof engineering, polynomial search with FLINT, certificate generation and independent Python arithmetic."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Local Apple Silicon macOS and cloud model APIs"
+      prompting_notes: "Develop and verify the classification, remove the conditional premises, and replace the three native computations with proofs by kernel reduction."
+  spend_usd: "not tracked"
+  notes: >-
+    Grzegorz Roguski directed the project and requested verification of
+    both remaining small primes. Codex developed the alternative small-prime
+    arguments, searched for the certificate polynomials, wrote additional
+    Lean proofs and assisted with verification and writing. Gemini also
+    contributed to the earlier exploration and review.
+
+fidelity:
+  divergences: >-
+    The polynomial and ideal conclusions match the manuscript. The Lean
+    proof follows Section 8. It uses a different spectral estimate at the
+    large primes, with logarithmic loss 3.4332 in the ancillary prime-product
+    estimate instead of 1.14. It uses the spectral theorem also at five
+    and seven. The statements make no assertion about priority or the
+    correctness of the separate geometric proof.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    The hypotheses and eight signed pairs were compared against the paper
+    and the original conjecture. The three polynomials were checked separately
+    using Python integers. The formal derivation verifies every auxiliary
+    prime, joins adjacent ranges, and checks all coefficient and size
+    conditions. No independent human peer review is claimed.
+
+alignment:
+  namespace: StrongFermat
+  statements:
+    - source: "Theorem 1.1 of the companion manuscript"
+      lean: StrongFermat.polynomial
+      module: AllPrimes
+      status: proved
+      note: "The sum is homogeneous and defined on the axes and both diagonals. The conclusion forces z = 1 and specifies all signed inputs and e."
+    - source: "Gras and Quême, Conjecture 2.4, and Section 1 of the companion manuscript"
+      lean: StrongFermat.ideal
+      module: AllPrimes
+      status: proved
+      note: "The equality of integral ideals implies the same eight pairs and exponents, with no assumption that the auxiliary ideal is principal."
+
+acknowledgements: "Lean, Mathlib and the OpenAI spectral and cyclic height development."

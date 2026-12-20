@@ -41,31 +41,48 @@
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
 \allowdisplaybreaks[1]
-\title[The Strong Fermat equation]{The Strong Fermat equation via\\ cyclic heights and two Jacobians}
+\title[The Strong Fermat equation \textnormal{(v2.0.0)}]{The Strong Fermat equation via\\ cyclic heights and two Jacobians}
 \author{Grzegorz Roguski}
 \email{g.d.roguski@gmail.com}
-\date{December 15, 2026}
+\date{First version December 15, 2026.}
 \subjclass[2020]{Primary 11D41; Secondary 11G30, 11Y40}
 \keywords{Strong Fermat conjecture, cyclotomic fields, Diophantine equations, heights, Jacobians, Lean 4}
 
 \begin{document}
 \begin{abstract}
-We propose a proof of the Strong Fermat conjecture of Gras and Qu\^eme
-for every prime $p>3$, taking the spectral interval inequality of
-OpenAI as a cited theorem. Bartolom\'e and Mih\u{a}ilescu previously
-announced a proof (\arx{2108.08572v4}{2108.08572v4}). Our argument
-is independent of their splitting assertion.
-A sixth-root construction bounds the cost of
-primes of small multiplicity in one member of a primitive additive triple.
-This excludes $p\ge13$ and reduces $p=11$ to five congruence checks
-modulo $23^4$. At five and seven, a separate cyclotomic descent and a
-local calculation on a Jacobian give incompatible rank bounds.
-The height argument also gives a uniform estimate for differences
-of powers of arbitrary integer exponent at least eleven.
+We classify primitive signed solutions of the Strong Fermat equation
+of Gras and Qu\^eme for every prime $p>3$. Bartolom\'e and
+Mih\u{a}ilescu previously announced this conclusion
+(\arx{2108.08572v4}{2108.08572v4}). We give two arguments independent
+of their splitting assertion. The first uses a spectral interval
+inequality at large primes and cyclotomic descent and local logarithms
+on Jacobians at five and seven. The second, checked in Lean, uses a
+proved spectral inequality at all primes. At seven a height bound and
+three auxiliary primes suffice. At five three integral binary forms
+exclude the remaining range. We also obtain a lower bound for the
+product of primes occurring to orders one through five in differences
+of powers.
 \end{abstract}
 \maketitle
+\begin{center}\small\textsc{Version 2.0.0}\enspace$\cdot$\enspace 20 December 2026\end{center}
 
+\setcounter{tocdepth}{1}
 \tableofcontents
+
+\bigskip
+\begin{center}\small
+\textsc{Guide to the two arguments}\par\medskip
+\begin{tabular}{@{}lll@{}}
+\toprule
+Primes & First proof & Lean proof (\S\ref{sec:scope})\\
+\midrule
+$p\ge11$ & Interval estimate, \S\S2--3 & Formal spectral estimate\\
+$p=7$ & Descent and logarithms, \S\S4--7 & Height and three primes\\
+$p=5$ & Descent and logarithms, \S\S4--7 & Height and three binary forms\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
 
 \section{The equation and the two arguments}\label{sec:intro}
 
@@ -90,8 +107,7 @@ therefore gives the equation below with $z=N(\mathfrak a)$,
 without any principality assumption on $\mathfrak a$.
 
 \begin{theorem}\label{thm:main}
-Assume the spectral inequality in \cite[Corollary~3.5]{S}, in the
-specialization stated in Section~\ref{sec:spectral}. Let $p>3$ be prime.
+Let $p>3$ be prime.
 If $u,v,z\in\Z$, $\gcd(u,v)=1$, $\eps\in\Z_{\ge0}$ and
 \begin{equation}\label{eq:norm}
  \Phi_p(u,-v)=p^\eps z^p,
@@ -104,8 +120,14 @@ then $z=1$ and the complete list of pairs is
  1&(1,-1),\ (-1,1).
 \end{array}
 \]
-The cases $p=5,7$ are independent of the spectral assumption.
 \end{theorem}
+
+Sections~\ref{sec:triple}--\ref{sec:large} use
+\cite[Corollary~3.5]{S} in the form stated in
+Section~\ref{sec:spectral}. The argument in
+Sections~\ref{sec:units}--\ref{sec:rows} for $p=5,7$ is independent
+of that input. Section~\ref{sec:scope} describes a second proof,
+formalized in Lean, which uses a spectral inequality for all $p$.
 
 Set $x=u$, $y=-v$. On the axes the nonzero coordinate is a unit.
 Otherwise, if $p\mid\Phi_p(x,y)$ then $p\mid x-y$ by Fermat's congruence.
@@ -128,19 +150,18 @@ The argument at large primes compares $|x-y|$ with $|x|^p$ and
 requires no information about irregular primes. At five and seven
 we construct several points on one curve over the cyclotomic field.
 Their logarithms contradict an upper bound obtained by descent.
-The fifth case has earlier proofs \cite{HK,Ter}. Section~\ref{sec:scope}
-specifies which implications have been verified in Lean.
+The fifth case has earlier proofs \cite{HK,Ter}.
 
 \begin{remark}
-Bartolom\'e and Mih\u{a}ilescu \cite[Lemma~5]{BM} give a prior
-argument. We were unable to justify its passage from two
-divisibilities to divisibility by the product. In their notation,
-$n_c+n_{p-c}=2k$, so a nonconstant auxiliary element has some
-$n_c>k$. If $\mathfrak P$ occurs to order $a>0$ in that
-conjugate of the characteristic ideal, then the
-pairwise coprime factorization and $\beta(t)-z^k=D\chi$, with
-$(D,z)=1$, give $v_{\mathfrak P}(\chi)=ka<n_ca=v_{\mathfrak P}(\beta(t))$.
-Our proof uses neither their splitting assertion nor Jacobi sums.
+Bartolom\'e and Mih\u{a}ilescu \cite[Theorem~1]{BM} give an
+earlier argument. In the proof of their Lemma~5 (v4, p.~11) we could
+not justify the step from $\beta(t_i)\mid\chi$ for $i=1,2$ to
+$\beta(t_1)\beta(t_2)\mid\chi$. Indeed, if $\beta(t)\mid\chi$ then
+$\beta(t)-z^k=D\chi$ implies $\beta(t)\mid z^k$. If the characteristic ideal is nontrivial, their pairwise coprime
+factorization would give
+$n_c\le k$ for every $c$. Since $n_c+n_{p-c}=2k$, all $n_c$ would
+equal $k$. The question is what justifies the product divisibility.
+Neither of our arguments depends on its resolution.
 \end{remark}
 
 \section{An inequality for an additive triple}\label{sec:triple}
@@ -150,7 +171,7 @@ occurs to order at least $k$, allowing $m=1$. Write $v_\ell$ for the
 valuation with $v_\ell(\ell)=1$. All logarithms are natural.
 
 \begin{theorem}\label{thm:height}
-Assume the spectral input of Theorem~\ref{thm:main}. Let $T,U,V$
+Assume the spectral input of Section~\ref{sec:spectral}. Let $T,U,V$
 be pairwise coprime positive integers, one the sum of the others.
 Suppose $T$ is $11$-full, $U$ is $6$-full, and $M$ is any positive
 integer divisible by each prime $\ell$ with $1\le v_\ell(V)\le5$.
@@ -935,7 +956,7 @@ The resulting entries are
 \]
 Vandermonde in $i^{-1}$ gives the last contradiction.
 
-\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+\begin{proof}[Conclusion of the first proof of Theorem~\ref{thm:main}]
 Proposition~\ref{prop:large} excludes \eqref{eq:ordered} at every
 prime at least eleven. For the other two primes, cancellation of the
 nonzero factor $x-y$ gives exactly the equation excluded in the
@@ -944,7 +965,15 @@ absolute values completes the classification. Taking ideal norms
 gives the claimed implication for the original formulation.
 \end{proof}
 
-\section{Scope of the calculation and verification}\label{sec:scope}
+\clearpage
+\section{The proof checked in Lean}\label{sec:scope}
+The Lean proof of Theorem~\ref{thm:main} and of the original ideal
+implication uses the spectral theorem in the Lean development of
+\cite{B}. It gives a different argument at the two small primes.
+In particular, this verification leaves the geometric and analytic
+proofs of Sections~\ref{sec:rank}--\ref{sec:rows} for separate review.
+
+\subsection{Comparison with the first proof}
 The five rows of Section~\ref{sec:large} can be checked by integer
 arithmetic. The proof in Sections~\ref{sec:units}--\ref{sec:rows}
 uses no search over input heights. For comparison with the local
@@ -952,37 +981,23 @@ calculations, the three residue determinants in the order
 \ram, \unit, \zero, retaining the row factors shown above, are
 $(2,4,2)$ at five and $(6,6,5)$ at seven.
 
-The accompanying Lean~4.35.0 formalization, publicly available at
-\url{https://github.com/gdroguski/strong-fermat} and archived at
-\href{https://doi.org/10.5281/zenodo.25251711}{\texttt{doi:10.5281/\allowbreak zenodo.25251711}}
-(verified with \texttt{Comparator}, \texttt{con-ron}, and \texttt{nanoda}),
-uses a second estimate with the same leading coefficient $0.464$. Under the multiplicity hypotheses
+For $p\ge11$ the formal proof uses a second estimate with the
+same leading coefficient $0.464$. Under the multiplicity hypotheses
 of Theorem~\ref{thm:height}, $\max(U,V)\le2T$ and $\log T\ge27$,
 its numerical input is
 \[
  0.464\log T-\tfrac56\log M
    \le \tfrac43\log2+\tfrac13\log T+2.861 .
 \]
-This follows already from \eqref{eq:coarse}. A separate formal
-derivation assumes the OpenAI formal proposition
-\texttt{Spectral.SpectralInequality} and applies the cyclic deduction
-at interval endpoint $3$. This is a different formulation from the
+This follows already from \eqref{eq:coarse}. The formal derivation uses the proof
+\texttt{Spectral.inequality} in the Beal development \cite{B}
+and applies the cyclic deduction at interval endpoint $3$. This is a different formulation from the
 single-point input in Section~\ref{sec:spectral}. It gives the exponent $98/625$ of \eqref{eq:power}
 with $\exp(-3.4332)$ in place of $\exp(-57/50)$. It excludes
 primes at least $17$ and bases at least $4096$ for $p\ge11$.
 Kernel-checked congruence certificates cover the remaining
 range at $11$ and $13$.
 
-For all primes together the formal classification still takes
-the cases five and seven as inputs. An alternative formal endpoint
-reduces these cases to the dimension bound and the construction
-of sufficiently precise local rows. The descent and the local
-integration proving those inputs are written arguments. The
-identification of the polynomial with the field norm is also
-part of the written proof. Verification of these implications
-does not certify their hypotheses.
-
-\subsection*{Comparison of the two bounds}
 The interval estimate in Section~\ref{sec:spectral} and the formal
 spectral proposition lead to different constants. For clarity,
 the following table records the two deductions. The loss is the
@@ -996,7 +1011,7 @@ constant $C$ in
 Argument & $C$ & Small bases left at large primes\\
 \midrule
 Sections~\ref{sec:triple}--\ref{sec:large} & $1.14$ & $p=11$, $\abs{x}<64$\\
-Formal spectral implication & $3.4332$ & $p=11,13$, $\abs{x}<4096$\\
+Formal spectral proof & $3.4332$ & $p=11,13$, $\abs{x}<4096$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1008,8 +1023,184 @@ The proof of Corollary~\ref{cor:power} counts all primes of
 multiplicity at most five, including those occurring at smaller
 indices. For comparison, Pineda Montoya \cite[Theorem~A]{PM}
 studies asymptotic bounds for simple primitive factors under a
-height hypothesis.
+height hypothesis. Mok and Zheng \cite[p.~2]{MZ} discuss a related
+hexagonal metric in their work on Fermat's equation over cyclotomic
+fields.
 
+\subsection{The common reduction at five and seven}
+Use the ordered variables of \eqref{eq:ordered} and write $X=|x|$.
+The formal version of the unit calculation in
+Section~\ref{sec:units} gives a coprime pair $(a,d)$ with $d\ne0$
+and $p^2\mid d$. For every primitive $p$th root $s$ the last column
+below is a $p$th power in the cyclotomic integer ring. In the last
+two rows this means the equality after clearing the denominator.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Case & $(a,d)$ & Normalized factor\\
+\midrule
+\zero & $(x,y)$ or $(y,x)$ & $a-ds$\\
+\ram & $(y,x-y)$ & $a+d/(1-s)$\\
+\unit & $(y,x+y)$ & $a+d/(-1-s)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exchange in the first row uses inversion of the primitive
+root. In each row the same $d$ works at every auxiliary prime.
+For $q\equiv1\bmod p$ with $q\nmid d$, put $t=a/d\bmod q$.
+Write the last column as $a+d\,g(s)$. Reducing at the different
+primitive roots $s\in\F_q$, all the nonzero values
+$(t+g(s))^{(q-1)/p}$ must agree, since multiplication by
+$d^{(q-1)/p}$ sends each to $1$.
+
+\subsection{Seven}
+The six-point estimate in \texttt{SevenBound.lean} counts the
+seventh-power divisor of $x^7-y^7$. If $(7/3)\log X\ge9$, it gives
+\[
+  0.455\log(|z|^7)\le\log 2+\tfrac73\log X+2.861 .
+\]
+For $p\in\{5,7\}$ we have
+\[
+ |x^p-y^p|\ge X^p-|y|^p=(X-|y|)\sum_{j=0}^{p-1} X^{p-1-j}|y|^j .
+\]
+When $x,y$ have the same sign this gives
+$|\Phi_p(x,y)|\ge X^{p-1}$. For opposite signs, $|x^p-y^p|\ge X^p$
+and $|x-y|\le2X$ give $|\Phi_p(x,y)|\ge X^{p-1}/2$.
+Thus $X^{p-1}\le 2p^\eps|z|^p\le16|z|^p$.
+At seven, combining this with the preceding spectral estimate rules out
+$X\ge2^{20}$. For each of $q=29,43,71$ the test above leaves no
+finite residue in any of the three rows. Primitive seventh roots
+used for these tests are respectively $16,41,45$. Therefore
+\[
+  4\,338\,313=49\cdot29\cdot43\cdot71
+     \le |d|<2X<2^{21},
+\]
+a contradiction.
+
+\subsection{Five}
+Let $r$ be a primitive fifth root of unity. For the height bound
+we use the four conjugate ratios $A(r)/B(r)$, where
+\[
+ A(r)=\frac{x-yr}{(1-r)^\eps},\qquad
+ B(r)=(1+r^4)(1+r)^\eps A(r^2).
+\]
+Here $A(r)-B(r)=-r^4(1+r+r^2)^\eps A(r^3)$ and
+$\prod_{i=1}^4 A(r^i)=z^5$. Away from $5$, at most one factor
+has positive valuation at a given place. At $5$ the relation
+$(1-r)^4(1+r)^2=5r^3$ gives the local loss $3/4$.
+Set $L=\log(2.95)+\frac18\log(|z|^5)$. The inequality proved in
+\texttt{FiveGlobal.lean}, when $L\ge9$, is
+\[
+  \frac{0.5675}{4}\log(|z|^5)-\frac34\log 5\le L+3.406.
+\]
+If $X\ge2^{123}$, the elementary estimate $X^4\le16|z|^5$
+ensures $L\ge9$ and contradicts this inequality.
+Consequently we can take $H=2^{123}$ in \zero\ and $H=2^{124}$
+in the other two cases as a common upper bound for $|a|$ and $|d|$.
+
+The local estimate for $A(r)-B(r)$ uses the valuation of $A(r^3)$.
+Summing these valuations over the four conjugates gives the
+valuation of $z^5$. At the complex
+places the bound used is
+\[
+ \log\bigl(\sqrt{|A(r)|}+\sqrt{|B(r)|}\bigr)\le L.
+\]
+The details are in \texttt{FivePlace.lean} and \texttt{FiveArch.lean}.
+
+For an auxiliary prime $q\ne5$ with $q\not\equiv1\bmod5$, take
+$b$ to be the order of $q$ modulo five and $h=(q^b-1)/5$.
+If $q\nmid d$ then $d^h=1$, since $q-1\mid h$. Write
+$t+g(s)=U/V$, with
+\[
+ (U,V)=(t-s,1)\quad\text{or}\quad
+ ((c-s)t+1,c-s),\qquad c=1,-1,
+\]
+in the respective cases. The necessary test is $U^{h+1}=UV^h$
+for all primitive fifth roots in $\F_{q^b}$. This is checked by
+arithmetic modulo $\Phi_5(s,1)$, since the four distinct roots
+determine a polynomial of degree at most three.
+
+\clearpage
+\subsection{The three polynomial certificates}
+For each case we give an integral form
+\[
+ P(a,d)=\sum_{j=0}^D f_j a^j d^{D-j}.
+\]
+If $N_q$ finite residues survive at the selected prime $q$, take
+$m_q=\lfloor D/(1+N_q)\rfloor$. All selected exponents are
+positive. At the point at infinity the conditions are
+\[
+  q^{\max(0,m_q-D+j)}\mid f_j.
+\]
+They imply $q^{m_q}\mid P(a,d)$ when $q\mid d$. The conditions
+$25^j\mid f_j$ likewise give $25^D\mid P(a,d)$. At every surviving
+finite residue $t$, the coefficient of $W^k$ in $P(t+W,1)$ must be
+divisible by $q^{m_q-k}$ for $0\le k<m_q$. Repeated synthetic
+division checks this condition. Homogenizing and using $q\mid a-td$
+gives $q^{m_q}\mid P(a,d)$ also in this case.
+
+Each supplied form contains a factor $d^6$. After removing it and
+the integer content, the remaining form has no projective zero
+modulo the indicated witness prime. Since $\gcd(a,d)=1$ and $d\ne0$,
+the original value is nonzero. The last check is the strict size
+comparison which yields the contradiction
+\[
+  25^D\prod_q q^{m_q}\ \le\ |P(a,d)|
+  \ \le\ H^D\sum_j|f_j|\ <\ 25^D\prod_q q^{m_q}.
+\]
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Case & $D$ & Witness & Auxiliary primes & Finite residues tested\\
+\midrule
+\zero &106&457&506&2\,427\,201\\
+\ram &80&353&420&1\,576\,851\\
+\unit &80&317&420&1\,576\,851\\
+\bottomrule
+\end{tabular}
+\end{center}
+The coefficients were found by lattice reduction. Verification
+requires only the supplied integers. The files \texttt{chart0.json},
+\texttt{chart1.json} and \texttt{chart2.json} in the
+\texttt{certificates} directory follow the order of the table.
+The formal proof checks each local condition, nonvanishing,
+coprimality of the moduli and the strict inequality for all three
+forms. Thus the finite calculation covers all the admissible pairs
+at once. It does not enumerate pairs up to the height bound.
+
+\subsection{Verification and provenance}
+In the accompanying \texttt{lean-complete} directory the declarations in
+\texttt{AllPrimes.lean} are \texttt{StrongFermat.polynomial} and
+\texttt{StrongFermat.ideal}. The first gives the classification in
+Theorem~\ref{thm:main}. The second applies it to the original ideal
+equation, using the norm identity proved in
+\texttt{NormTransfer.lean}. Both quantify over the original problem
+data. The proofs use the upstream spectral theorem at the revision
+cited in \cite{B}, with compatibility edits for Lean~4.35.0.
+The three certificate proofs use kernel reduction throughout.
+Each row has a proof indexed by its position in the list. Adjacent
+intervals of indices are joined until they cover all $1\,346$ rows.
+The reported axioms are propositional extensionality, classical
+choice and quotient soundness.
+
+The earlier \href{https://doi.org/10.5281/zenodo.25251711}{Zenodo
+release v1.0.1} contains a conditional formalization. The
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000162&version=1}{Palomar
+Registry entry 162, version 1} concerns four statements in that
+earlier development. The proof in version 2.0.0 discharges the
+previous height and small-prime hypotheses. An independent integer
+verifier checks the same three certificates. Source and reproduction
+instructions are available in the
+\href{https://github.com/gdroguski/strong-fermat/tree/v2.0.0/lean-complete}{versioned proof directory}
+of \url{https://github.com/gdroguski/strong-fermat}.
+
+\medskip
+\noindent\textit{Research tools.}
+The project used OpenAI Codex and Google Gemini for mathematical
+exploration, writing and review. For this revision, at the author's
+request, Codex developed the alternative small-prime arguments,
+searched for the certificate polynomials, wrote the additional Lean
+proofs and assisted with the text.
 \clearpage
 \begin{thebibliography}{KRZB}
 \raggedright
@@ -1038,6 +1229,12 @@ J. London Math. Soc. (2) \textbf{69} (2004), 291--302,
 E.~Katz, J.~Rabinoff and D.~Zureick-Brown,
 \emph{Uniform bounds for the number of rational points on curves
 of small Mordell--Weil rank}, \arx{1504.00694v3}{1504.00694v3}.
+
+\bibitem[MZ]{MZ}
+C.~P. Mok and H.~Zheng, \emph{A spectral height bound and Fermat's
+equation over $\Q(\zeta_p)$},
+\href{https://hexagonmath.org/2612.02640v1}{Hexagon 2612.02640v1},
+16 December 2026.
 
 \bibitem[PM]{PM}
 S.~Pineda Montoya, \emph{Large primitive prime factors of cyclotomic

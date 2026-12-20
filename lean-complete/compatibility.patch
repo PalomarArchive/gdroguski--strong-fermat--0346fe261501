@@ -1,0 +1,154 @@
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
+@@ -83,11 +83,11 @@
+ def deg : ℕ := v.e * v.f
+ 
+ lemma e_pos : 0 < v.e := by
+-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
++  let : AddMonoid.FG (𝓞 K) := inferInstance
+   exact Ideal.ramificationIdx_pos ..
+ 
+ lemma f_pos : 0 < v.f := by
+-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
++  let : AddMonoid.FG (𝓞 K) := inferInstance
+   exact Ideal.inertiaDeg_pos ..
+ 
+ lemma deg_pos : 0 < v.deg := Nat.mul_pos v.e_pos v.f_pos
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
+@@ -59,7 +59,7 @@
+ private lemma toNNReal_exp {b : ℝ≥0} (hb : b ≠ 0) (n : ℤ) :
+     (WithZeroMulInt.toNNReal hb (exp n) : ℝ) = (b : ℝ) ^ n := by
+   rw [WithZeroMulInt.toNNReal_neg_apply _ (by simp), NNReal.coe_zpow]
+-  simp [WithZero.exp]
++  rw [WithZero.log_exp]
+ 
+ @[simp] lemma valToReal_zero : v.valToReal 0 = 0 := rfl
+ 
+--- a/OAI/NumberTheory/Beal/Cone/Geometry.lean
++++ b/OAI/NumberTheory/Beal/Cone/Geometry.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.NumberTheory.Beal.Cone.Sector
+ import OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
++import Mathlib.Analysis.SpecialFunctions.Sqrt
+ 
+ /-!
+ ## Slope integration and sectorial widths
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
+@@ -28,7 +28,7 @@
+ /-- Gordan's lemma, here with a single inequality. -/
+ theorem fg_cut (w : M →* Multiplicative ℤ) {P : Submonoid M} (hP : P.FG) :
+     (cut w P).FG := by
+-  obtain ⟨s, rfl⟩ := hP
++  obtain ⟨s, rfl⟩ := Submonoid.isMulFG_iff.mp hP
+   -- Use multiplicity vectors on s plus a slot for leftover weight.
+   let G := Multiplicative (Option s → ℕ)
+   have : WellQuasiOrderedLE G := inferInstanceAs (WellQuasiOrderedLE (Option s → ℕ))
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
+@@ -107,7 +107,7 @@
+       Submonoid.closure_le.mpr Set.inter_subset_right,
+       c, fun n x hx => g (ofAdd n, x) (words_iff.mp hx)⟩
+     have f := fs.inter_of_left (P.bank b)
+-    exact ⟨f.toFinset, by rw [f.coe_toFinset]; rfl⟩
++    exact Submonoid.isMulFG_iff.mpr ⟨f.toFinset, by rw [f.coe_toFinset]; rfl⟩
+   · rintro _ ⟨⟨n,x⟩, ⟨hx, hn⟩, rfl⟩
+     obtain ⟨c, h⟩ := (hb n x hx).liquid
+     obtain ⟨s, fs, g⟩ := cash (δ:=δ) (c:=c) hn h
+@@ -135,7 +135,7 @@
+       (∀ n x, (n,x) ∈ B → ∀ i, P.price i x ≤ n * b i) ∧
+       ∀ n x j, issues M n x j → 0 ≤ j → x ∈ Words B n := by
+   let w : GradedTensor K S →* _ := MonoidHom.snd _ _
+-  obtain ⟨s, hs⟩ := fg_cut w fg
++  obtain ⟨s, hs⟩ := Submonoid.isMulFG_iff.mp (fg_cut w fg)
+   let B : Alpha K S := (fun t => (toAdd t.1.1, t.1.2)) '' (s : Set (GradedTensor K S))
+   have good (t) (ht : t ∈ (s : Set (GradedTensor K S))) :
+       t ∈ P.bank b ∧ 0 ≤ toAdd t.2 := by
+--- a/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
+@@ -7,6 +7,7 @@
+ public import Mathlib.Order.BooleanAlgebra.Basic
+ public import Mathlib.Algebra.BigOperators.Intervals
+ public import Mathlib.Data.Nat.Bitwise
++import Batteries.Data.Nat.Bitwise.Lemmas
+ 
+ /-!
+ # Bitonic sorting
+--- a/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
++++ b/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
+@@ -2,7 +2,8 @@
+ 
+ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork
+ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic
+-public import Mathlib.Data.Prod.Lex
++public import Mathlib.Order.Prod.Lex.Basic
++import Mathlib.Data.Finset.Max
+ import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
+ 
+ /-!
+--- a/OAI/NumberTheory/Beal/PrimeEstimate/Laplace.lean
++++ b/OAI/NumberTheory/Beal/PrimeEstimate/Laplace.lean
+@@ -2,6 +2,7 @@
+ 
+ public import Mathlib.NumberTheory.LSeries.SumCoeff
+ import Mathlib.Analysis.Calculus.ParametricIntegral
++import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+ 
+ /-! # Laplace transforms used for PNT
+ 
+--- a/OAI/NumberTheory/Beal/PrimeEstimate/Right.lean
++++ b/OAI/NumberTheory/Beal/PrimeEstimate/Right.lean
+@@ -4,6 +4,7 @@
+ public import Mathlib.Analysis.Calculus.LogDeriv
+ public import Mathlib.NumberTheory.LSeries.Dirichlet
+ public import Mathlib.NumberTheory.Chebyshev
++import Mathlib.MeasureTheory.Function.Floor
+ 
+ /-! # Right half-plane ingredients for the zero-free strip -/
+ 
+--- a/OAI/NumberTheory/Beal/PrimeEstimate/Disk.lean
++++ b/OAI/NumberTheory/Beal/PrimeEstimate/Disk.lean
+@@ -11,6 +11,7 @@
+ public import Mathlib.Analysis.Calculus.LogDeriv
+ public import Mathlib.Analysis.Complex.BorelCaratheodory
+ import Mathlib.Analysis.Complex.HasPrimitives
++import Mathlib.Analysis.Complex.RemovableSingularity
+ 
+ /-! # Local logarithmic derivative bounds
+ 
+--- a/OAI/NumberTheory/Transcendence/Arith/Local/Basic.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Local/Basic.lean
+@@ -412,7 +412,9 @@
+ 
+ /-- For comparison with Mathlib's valuation normalization. -/
+ theorem cp_norm_eq_valuation (x : ℂ_[p]) : ‖x‖ = ((Valued.v x : NNReal) : ℝ) := by
+-  rw [PadicComplex.norm_eq_norm, Valuation.norm_def, PadicComplex.RankOne.hom_eq_embedding,
++  rw [PadicComplex.norm_eq_norm, Valuation.norm_def]
++  change ((Valuation.RankOne.hom Valued.v (Valued.v.restrict x) : NNReal) : ℝ) = _
++  rw [PadicComplex.RankOne.hom_eq_embedding,
+     Valuation.embedding_restrict]
+ 
+ /-- Comparison with Mathlib's ring of integers (`𝓞_ℂ_[p]`). -/
+--- a/OAI/NumberTheory/Beal/Jets/FontaineWitt.lean
++++ b/OAI/NumberTheory/Beal/Jets/FontaineWitt.lean
+@@ -5,6 +5,7 @@
+ 
+ public import OAI.NumberTheory.Beal.Jets.FontaineBase
+ import Mathlib.RingTheory.Perfectoid.FontaineTheta
++import Mathlib.RingTheory.AdicCompletion.Functoriality
+ import Mathlib.RingTheory.WittVector.DiscreteValuationRing
+ import OAI.NumberTheory.Transcendence.Arith.Local.Adic
+ 
+--- a/OAI/NumberTheory/Beal/Segre/Grid.lean
++++ b/OAI/NumberTheory/Beal/Segre/Grid.lean
+@@ -231,7 +231,7 @@
+     have := D.pos
+     have := D.hi_pos
+     unfold f
+-    fun_prop (disch := simp; positivity)
++    fun_prop (disch := simp only [mul_zero, sub_zero, add_zero] <;> positivity)
+   have h0 : f 0 = D.len * t := by simp [f, Band.len, div_div_div_cancel_right₀ (show (2:ℝ) ≠ 0 by norm_num)]
+   obtain ⟨d,hd,h⟩ := ((eventually_small g D).and
+     (hf.continuousWithinAt.eventually (lt_mem_nhds (hb.trans_eq h0.symm)))).exists

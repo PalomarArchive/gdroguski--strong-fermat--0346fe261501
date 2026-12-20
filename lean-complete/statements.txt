@@ -1,0 +1,33 @@
+def StrongFermat.SmallCase : ℕ → Prop :=
+fun p =>
+  ∀ (x y z : ℤ),
+    ∀ e ≤ 1, y ≠ 0 → y.natAbs < x.natAbs → x.natAbs.Coprime y.natAbs → x ^ p - y ^ p = (x - y) * ↑p ^ e * z ^ p → False
+StrongFermat.five : StrongFermat.SmallCase 5
+StrongFermat.seven : StrongFermat.SmallCase 7
+StrongFermat.polynomial {p : ℕ} (hp : Nat.Prime p) (hp5 : 5 ≤ p) {u v z : ℤ} {e : ℕ} (cop : u.natAbs.Coprime v.natAbs)
+  (eq : ∑ i ∈ Finset.range p, u ^ i * (-v) ^ (p - 1 - i) = ↑p ^ e * z ^ p) :
+  z = 1 ∧ (e = 0 ∧ u.natAbs + v.natAbs = 1 ∨ e = 0 ∧ u = v ∧ u.natAbs = 1 ∨ e = 1 ∧ u = -v ∧ u.natAbs = 1)
+StrongFermat.ideal.{u_1} {p : ℕ} [hp : Fact (Nat.Prime p)] (hp5 : 5 ≤ p) {K : Type u_1} [Field K] [NumberField K]
+  [IsCyclotomicExtension {p} ℚ K] (ζ : 𝓞 K) (hζ : IsPrimitiveRoot (↑ζ) p) {u v : ℤ} {e : ℕ} (I : Ideal (𝓞 K))
+  (cop : u.natAbs.Coprime v.natAbs) (h : Ideal.span {↑u + ↑v * ζ} = Ideal.span {1 - ζ} ^ e * I ^ p) :
+  e = 0 ∧ u.natAbs + v.natAbs = 1 ∨ e = 0 ∧ u = v ∧ u.natAbs = 1 ∨ e = 1 ∧ u = -v ∧ u.natAbs = 1
+def StrongFermat.CertificateResults : Prop :=
+StrongFermat.Certificate.dataPlain.valid 0 (2 ^ 123) = true ∧
+  StrongFermat.Certificate.dataPlus.valid 1 (2 ^ 124) = true ∧
+    StrongFermat.Certificate.dataMinus.valid (-1) (2 ^ 124) = true
+StrongFermat.polynomial_of_results (h : StrongFermat.CertificateResults) {p : ℕ} (hp : Nat.Prime p) (hp5 : 5 ≤ p)
+  {u v z : ℤ} {e : ℕ} (cop : u.natAbs.Coprime v.natAbs)
+  (eq : ∑ i ∈ Finset.range p, u ^ i * (-v) ^ (p - 1 - i) = ↑p ^ e * z ^ p) :
+  z = 1 ∧ (e = 0 ∧ u.natAbs + v.natAbs = 1 ∨ e = 0 ∧ u = v ∧ u.natAbs = 1 ∨ e = 1 ∧ u = -v ∧ u.natAbs = 1)
+StrongFermat.ideal_of_results.{u_1} (res : StrongFermat.CertificateResults) {p : ℕ} [hp : Fact (Nat.Prime p)]
+  (hp5 : 5 ≤ p) {K : Type u_1} [Field K] [NumberField K] [IsCyclotomicExtension {p} ℚ K] (ζ : 𝓞 K)
+  (hζ : IsPrimitiveRoot (↑ζ) p) {u v : ℤ} {e : ℕ} (I : Ideal (𝓞 K)) (cop : u.natAbs.Coprime v.natAbs)
+  (h : Ideal.span {↑u + ↑v * ζ} = Ideal.span {1 - ζ} ^ e * I ^ p) :
+  e = 0 ∧ u.natAbs + v.natAbs = 1 ∨ e = 0 ∧ u = v ∧ u.natAbs = 1 ∨ e = 1 ∧ u = -v ∧ u.natAbs = 1
+StrongFermat.polynomial_ge_seven {p : ℕ} (hp : Nat.Prime p) (hp7 : 7 ≤ p) {u v z : ℤ} {e : ℕ}
+  (cop : u.natAbs.Coprime v.natAbs) (eq : ∑ i ∈ Finset.range p, u ^ i * (-v) ^ (p - 1 - i) = ↑p ^ e * z ^ p) :
+  z = 1 ∧ (e = 0 ∧ u.natAbs + v.natAbs = 1 ∨ e = 0 ∧ u = v ∧ u.natAbs = 1 ∨ e = 1 ∧ u = -v ∧ u.natAbs = 1)
+StrongFermat.ideal_ge_seven.{u_1} {p : ℕ} [hp : Fact (Nat.Prime p)] (hp7 : 7 ≤ p) {K : Type u_1} [Field K]
+  [NumberField K] [IsCyclotomicExtension {p} ℚ K] (ζ : 𝓞 K) (hζ : IsPrimitiveRoot (↑ζ) p) {u v : ℤ} {e : ℕ}
+  (I : Ideal (𝓞 K)) (cop : u.natAbs.Coprime v.natAbs) (h : Ideal.span {↑u + ↑v * ζ} = Ideal.span {1 - ζ} ^ e * I ^ p) :
+  e = 0 ∧ u.natAbs + v.natAbs = 1 ∨ e = 0 ∧ u = v ∧ u.natAbs = 1 ∨ e = 1 ∧ u = -v ∧ u.natAbs = 1

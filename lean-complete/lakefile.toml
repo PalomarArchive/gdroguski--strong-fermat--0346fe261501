@@ -1,0 +1,111 @@
+name = "strong-fermat-complete"
+version = "2.0.0"
+defaultTargets = ["AllPrimes", "Challenge"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "OAI"
+
+[[lean_lib]]
+name = "StrongFermat"
+srcDir = "inputs/strong-fermat/lean-standalone"
+
+[[lean_lib]]
+name = "FermatBridge"
+srcDir = "inputs/strong-fermat/lean-openai"
+roots = ["IntervalLocal", "IntervalGlobal", "FermatBridge", "VerifiedSpectral"]
+
+[[lean_lib]]
+name = "AllPrimes"
+roots = [
+  "AllPrimes",
+  "Assembly",
+  "Boundary",
+  "BoundedFive",
+  "CenterAlgebra",
+  "Centers",
+  "Cross",
+  "CurveAlgebra",
+  "CurvePoints",
+  "Depth",
+  "Descent",
+  "Evaluation",
+  "FifthClosure",
+  "FifthDataMinus",
+  "FifthDataPlain",
+  "FifthDataPlus",
+  "FifthEvalMinus",
+  "FifthEvalPlain",
+  "FifthEvalPlus",
+  "FifthForm",
+  "FifthNonsplit",
+  "FifthProof",
+  "FifthQuad",
+  "FifthReduction",
+  "FifthSplit",
+  "FifthWitness",
+  "FiveArch",
+  "FiveFactors",
+  "FiveGlobal",
+  "FiveLocal",
+  "FiveLower",
+  "FivePlace",
+  "FiveTags",
+  "FiveTests",
+  "FiveUpper",
+  "GeometricBridge",
+  "HeightResolved",
+  "KernelBook",
+  "KernelExtMinus0",
+  "KernelExtMinus1",
+  "KernelExtMinus2",
+  "KernelExtPlain0",
+  "KernelExtPlain1",
+  "KernelExtPlain2",
+  "KernelExtPlus0",
+  "KernelExtPlus1",
+  "KernelExtPlus2",
+  "KernelExtension",
+  "KernelFast",
+  "KernelSplitMinus0",
+  "KernelSplitMinus1",
+  "KernelSplitMinus2",
+  "KernelSplitMinus3",
+  "KernelSplitPlain0",
+  "KernelSplitPlain1",
+  "KernelSplitPlain2",
+  "KernelSplitPlain3",
+  "KernelSplitPlain4",
+  "KernelSplitPlus0",
+  "KernelSplitPlus1",
+  "KernelSplitPlus2",
+  "KernelSplitPlus3",
+  "Kummer",
+  "ModBranches",
+  "ModSieve",
+  "NormTransfer",
+  "Pairing",
+  "PowerCases",
+  "PowerLift",
+  "Precision",
+  "Primary",
+  "Rank",
+  "Seed",
+  "SelectiveGlobal",
+  "SelectiveLocal",
+  "Seven",
+  "SevenBound",
+  "SevenLower",
+  "SevenUpper",
+  "SmallPID",
+  "Triples",
+  "UnitClasses",
+  "UnitEvaluation",
+]
+
+[[lean_lib]]
+name = "Challenge"

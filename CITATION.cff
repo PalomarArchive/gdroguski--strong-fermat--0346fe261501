@@ -1,22 +1,20 @@
 cff-version: "1.2.0"
 title: "The Strong Fermat equation via cyclic heights and two Jacobians"
-message: "Please cite this project and specify the release or commit you used."
+message: "Please cite the paper and specify the release or immutable commit used for the Lean proof."
 type: software
+version: "2.0.0"
 authors:
   - family-names: Roguski
     given-names: Grzegorz
     orcid: "https://orcid.org/0009-0005-8544-3373"
     email: g.d.roguski@gmail.com
 repository-code: "https://github.com/gdroguski/strong-fermat"
-url: "https://doi.org/10.5281/zenodo.25251517"
+url: "https://github.com/gdroguski/strong-fermat/releases/tag/v2.0.0"
 license: Apache-2.0
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25251517"
-    description: "Zenodo Concept DOI (resolves to the latest version)"
-  - type: doi
-    value: "10.5281/zenodo.25251711"
-    description: "Zenodo version DOI (v1.0.1)"
+    description: "Zenodo concept DOI for all versions"
 keywords:
   - "Strong Fermat conjecture"
   - "Cyclotomic fields"
@@ -25,14 +23,9 @@ keywords:
   - "Jacobians"
   - "Lean 4"
   - "Formal verification"
+  - "Number theory"
+  - "Arithmetic geometry"
 abstract: >-
-  This preprint studies the Strong Fermat equation of Gras and Quême.
-  It proposes a classification of primitive signed solutions for every prime
-  greater than three. The large-prime argument uses a cited spectral height
-  inequality. At five and seven the paper uses cyclotomic descent and local
-  logarithms on Jacobians. The standalone Lean 4 development proves the
-  arithmetic implications from explicit hypotheses, a bound for the product
-  of low-multiplicity primes in power differences, and an unconditional
-  finite exclusion at eleven and thirteen. The power-difference bound uses
-  the same height hypothesis. A separate development checks the reduction
-  from a formal spectral inequality.
+  We classify the primitive signed solutions of the Strong Fermat equation of Gras and Quême for every prime p greater than three. For coprime integers u and v, the homogeneous norm equation Φₚ(u, −v) = pᵉ zᵖ forces z = 1 and exactly eight possible signed pairs. The corresponding cyclotomic ideal identity gives the same list. Bartolomé and Mihăilescu previously announced the conclusion in arXiv:2108.08572v4. This proof is independent of their splitting argument.
+  Version 2.0.0 includes Lean 4 proofs of the polynomial classification and the original ideal implication. The proof uses the spectral theorem in OpenAI’s Beal development at all primes. At seven it combines a height bound with three auxiliary primes. At five it checks three integral binary forms using 1,346 certificate rows. The kernel checks all three computations. The final theorem statements require no separate height, geometry or small-prime hypotheses.
+  The paper also presents a separate geometric argument at five and seven and a sharper bound on primes of low multiplicity in differences of powers. Those parts of the written argument remain outside the complete Lean proof. The project involved substantial AI assistance in mathematical exploration, writing, formalization and verification.

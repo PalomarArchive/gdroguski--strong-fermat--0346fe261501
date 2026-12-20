@@ -1,0 +1,136 @@
+AllPrimes.lean
+'StrongFermat.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Assembly.lean
+'StrongFermat.classification_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.ideal_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Boundary.lean
+'StrongFermat.deep_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BoundedFive.lean
+'StrongFermat.bounded_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.all_of_bounded_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Centers.lean
+'StrongFermat.centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Cross.lean
+'StrongFermat.four_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CurveAlgebra.lean
+'StrongFermat.ratio_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CurvePoints.lean
+'StrongFermat.curve_from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Depth.lean
+'StrongFermat.depth_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Descent.lean
+'StrongFermat.small_power_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Evaluation.lean
+'StrongFermat.twice_delta_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.evaluation_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FifthClosure.lean
+'StrongFermat.residual_of_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FifthEvalMinus.lean
+'StrongFermat.Certificate.validMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FifthEvalPlain.lean
+'StrongFermat.Certificate.validPlain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FifthEvalPlus.lean
+'StrongFermat.Certificate.validPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FifthProof.lean
+'StrongFermat.Certificate.Evidence.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FifthReduction.lean
+'StrongFermat.five_of_results' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.polynomial_of_results' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.ideal_of_results' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FiveGlobal.lean
+'StrongFermat.Five.global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FiveLower.lean
+'StrongFermat.Sieve.Fifth.five_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FiveUpper.lean
+'StrongFermat.Five.five_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GeometricBridge.lean
+'StrongFermat.small_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HeightResolved.lean
+'StrongFermat.verifiedHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.polynomial_ge_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.ideal_ge_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.multiplicity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.all_of_five_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+KernelBook.lean
+'StrongFermat.Certificate.Kernel.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Kummer.lean
+'StrongFermat.kummer_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NormTransfer.lean
+'StrongFermat.norm_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.norm_int_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.ramified_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.ideal_to_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Pairing.lean
+'StrongFermat.descend_by_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.rotation_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PowerCases.lean
+'StrongFermat.small_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PowerLift.lean
+'StrongFermat.unmask_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Precision.lean
+'StrongFermat.rotSum_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.variation_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Primary.lean
+'StrongFermat.full_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rank.lean
+'StrongFermat.descent_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.descent_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Seed.lean
+'StrongFermat.seed_of_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Seven.lean
+'StrongFermat.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.polynomial_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.ideal_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SevenBound.lean
+'StrongFermat.seven_spectral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SevenLower.lean
+'StrongFermat.Sieve.seven_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SevenUpper.lean
+'StrongFermat.seven_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SmallPID.lean
+'StrongFermat.small_pid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+UnitClasses.lean
+'StrongFermat.unit_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+UnitEvaluation.lean
+'StrongFermat.unit_from_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongFermat.evaluation_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
